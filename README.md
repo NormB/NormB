@@ -25,9 +25,9 @@ in my own tools where nothing suitable existed.
 I also run this stack in production, which is where most of the bugs come from: OpenSER
 since 2006, then OpenSIPS and Kamailio, and FreeSWITCH since 2008.
 
-**20 years contributing upstream** (since 2006) · **79 merged pull requests** across
-10 upstream projects · **~20 upstream bug reports**, 4 of them crashes ·
-**75,000+ installs** of my two language servers · **12 conference talks**, 2007–2026
+**20 years contributing upstream** (since 2006) · **82 merged pull requests** across
+11 upstream projects · **25 upstream bug reports**, 5 of them crashes ·
+**82,000+ Open VSX downloads** of my two language servers · **12 conference talks**, 2007–2026
 
 ---
 
@@ -35,11 +35,11 @@ since 2006, then OpenSIPS and Kamailio, and FreeSWITCH since 2008.
 
 | Project | What it is | |
 |---|---|---|
-| **[sipnab](https://github.com/NormB/sipnab)** · [sipnab.com](https://sipnab.com) | SIP & RTP capture, analysis and security. One binary, one dependency (libpcap). | [![stars](https://img.shields.io/github/stars/NormB/sipnab?style=flat-square&label=%E2%98%85&labelColor=1c1917&color=0b7285)](https://github.com/NormB/sipnab) [![release](https://img.shields.io/github/v/release/NormB/sipnab?style=flat-square&labelColor=1c1917&color=555)](https://github.com/NormB/sipnab/releases) |
-| **[vcon-server](https://github.com/NormB/vcon-server)** · [vcon-server.com](https://vcon-server.com) | Stores IETF vCons encrypted at rest — AES-256-GCM, a key per version wrapped by tenant and master keys — with tenants, retention, legal holds and append-only audit logs. 0.4.11 released, not yet for production. | [![stars](https://img.shields.io/github/stars/NormB/vcon-server?style=flat-square&label=%E2%98%85&labelColor=1c1917&color=0b7285)](https://github.com/NormB/vcon-server) |
-| **[opensips-lsp](https://github.com/NormB/opensips-lsp)** · [Open VSX](https://open-vsx.org/extension/NormB/opensips-lsp) | Language server for OpenSIPS routing scripts — completion, diagnostics, go-to-definition, rename across every use, outline and folding. Its tree-sitter grammar parses every config that `opensips -C` 4.0.2 accepts. | [![installs](https://img.shields.io/open-vsx/dt/NormB/opensips-lsp?style=flat-square&label=installs&labelColor=1c1917&color=0b7285)](https://open-vsx.org/extension/NormB/opensips-lsp) |
-| **[kamailio-lsp](https://github.com/NormB/kamailio-lsp)** · [Open VSX](https://open-vsx.org/extension/NormB/kamailio-lsp) | The same, for Kamailio configuration files. Follows the `#!ifdef` preprocessor as Kamailio does; its grammar parses every shipped Kamailio 6.1.5 config that `kamailio -c` accepts. | [![installs](https://img.shields.io/open-vsx/dt/NormB/kamailio-lsp?style=flat-square&label=installs&labelColor=1c1917&color=0b7285)](https://open-vsx.org/extension/NormB/kamailio-lsp) |
-| **[vcon-datasets-core04](https://github.com/NormB/vcon-datasets-core04)** | Three public vcon-dev vCon datasets (16,799 containers) corrected to draft-ietf-vcon-vcon-core-04 by additive, rule-checked edits, reproducibly, with the open items listed. Before: 0 passed the core-04 schema; after: all 8,503 Supreme Court and 4,527 of 8,181 IETF containers. Fixes offered upstream as three open pull requests ([Supreme Court](https://github.com/vcon-dev/vcon-supreme-court-arguments/pull/2) · [IETF](https://github.com/vcon-dev/ietf-meeting-vcons/pull/17) · [Newport](https://github.com/vcon-dev/vcon-dataset-city-of-newport-ri/pull/2)). | |
+| **[sipnab](https://github.com/NormB/sipnab)** · [sipnab.com](https://sipnab.com) | SIP & RTP capture, analysis and security warnings. One binary, no database. TLS offers the post-quantum hybrid key exchange X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile (`--tls-profile cnsa2`). | [![stars](https://img.shields.io/github/stars/NormB/sipnab?style=flat-square&label=%E2%98%85&labelColor=1c1917&color=0b7285)](https://github.com/NormB/sipnab) [![release](https://img.shields.io/github/v/release/NormB/sipnab?style=flat-square&labelColor=1c1917&color=555)](https://github.com/NormB/sipnab/releases) |
+| **[vcon-server](https://github.com/NormB/vcon-server)** · [vcon-server.com](https://vcon-server.com) | Stores IETF vCons encrypted at rest — AES-256-GCM, a key per version wrapped by tenant and master keys — with tenants, retention, legal holds and audit logs kept as hash trees with signed checkpoints. TLS offers the post-quantum hybrid key exchange X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile (`tls.profile = "cnsa2"`). 0.4.22 released, not yet for production. | [![stars](https://img.shields.io/github/stars/NormB/vcon-server?style=flat-square&label=%E2%98%85&labelColor=1c1917&color=0b7285)](https://github.com/NormB/vcon-server) |
+| **[opensips-lsp](https://github.com/NormB/opensips-lsp)** · [Open VSX](https://open-vsx.org/extension/NormB/opensips-lsp) | Language server for OpenSIPS routing scripts — completion, diagnostics, go-to-definition, rename across every use, outline and folding. Its tree-sitter grammar parses every `.cfg` shipped in the OpenSIPS 3.5.9, 3.6.9 and 4.0.2 trees, checked in CI. | [![downloads](https://img.shields.io/open-vsx/dt/NormB/opensips-lsp?style=flat-square&label=downloads&labelColor=1c1917&color=0b7285)](https://open-vsx.org/extension/NormB/opensips-lsp) |
+| **[kamailio-lsp](https://github.com/NormB/kamailio-lsp)** · [Open VSX](https://open-vsx.org/extension/NormB/kamailio-lsp) | The same, for Kamailio configuration files. Follows the `#!ifdef` preprocessor as Kamailio does; its grammar parses every `.cfg` shipped in the Kamailio 5.8.8, 6.0.8 and 6.1.5 trees, checked in CI. | [![downloads](https://img.shields.io/open-vsx/dt/NormB/kamailio-lsp?style=flat-square&label=downloads&labelColor=1c1917&color=0b7285)](https://open-vsx.org/extension/NormB/kamailio-lsp) |
+| **[vcon-datasets-core04](https://github.com/NormB/vcon-datasets-core04)** | Three public vcon-dev vCon datasets (16,799 containers) corrected to draft-ietf-vcon-vcon-core-04 by additive, rule-checked edits, reproducibly, with the open items listed. Before: 0 passed the core-04 schema; after: all 8,503 Supreme Court and 4,527 of 8,181 IETF containers. Fixes offered upstream as three pull requests: [IETF](https://github.com/vcon-dev/ietf-meeting-vcons/pull/17) merged; [Supreme Court](https://github.com/vcon-dev/vcon-supreme-court-arguments/pull/2) and [Newport](https://github.com/vcon-dev/vcon-dataset-city-of-newport-ri/pull/2) open. | |
 | **[devstack-core](https://github.com/NormB/devstack-core)** | Local VoIP development infrastructure — Docker, Postgres, MongoDB, RabbitMQ, Prometheus, Grafana. | [![stars](https://img.shields.io/github/stars/NormB/devstack-core?style=flat-square&label=%E2%98%85&labelColor=1c1917&color=0b7285)](https://github.com/NormB/devstack-core) |
 | **[voip-stack](https://github.com/NormB/voip-stack)** | Production-shaped OpenSIPS + Asterisk + rtpengine deployment. | [![stars](https://img.shields.io/github/stars/NormB/voip-stack?style=flat-square&label=%E2%98%85&labelColor=1c1917&color=0b7285)](https://github.com/NormB/voip-stack) |
 | **[opensips-experiment](https://github.com/NormB/opensips-experiment)** | An OpenSIPS module written in Rust — the experiment behind the 2023 Summit talk. | |
@@ -73,18 +73,18 @@ Two decades of features and fixes that landed in other people's projects, oldest
 | 2024 | Reported **[asterisk/asterisk#651](https://github.com/asterisk/asterisk/issues/651)** — MySQL 8.3 turned `qualify` into a reserved word, breaking Asterisk's alembic table scripts; fixed upstream. |
 | 2024–2025 | **Networking enhancements across four OpenSIPS modules** — [dispatcher `ping_sock` partition parameter](https://github.com/OpenSIPS/opensips/pull/3527), [MySQL Unix-socket connections](https://github.com/OpenSIPS/opensips/pull/3565), [Redis MOVED redirection](https://github.com/OpenSIPS/opensips/pull/3639), and [per-socket rtpengine command routing](https://github.com/OpenSIPS/opensips/pull/3617). |
 | 2026 | **Kamailio fixes** — [tm transaction leak on drop](https://github.com/kamailio/kamailio/pull/4644), [dialog race in `link_dlg_profile`](https://github.com/kamailio/kamailio/pull/4591), [swapped comparison in core atomics](https://github.com/kamailio/kamailio/pull/4638), and a [NULL deref in rtpengine DTMF handling](https://github.com/kamailio/kamailio/pull/4637). |
-| 2026 | **[Seven merged into tfps](https://github.com/sippulse/tfps/pulls?q=is%3Apr+author%3ANormB+is%3Amerged)**, SipPulse's VoIP fraud prevention system, in Rust — five fixes: [observe-only mode silently dropped its own verdicts](https://github.com/sippulse/tfps/pull/1), [a schema upgrade deleted the `block_log` audit table](https://github.com/sippulse/tfps/pull/2), [the APIBAN feed counted addresses the kernel never blocked](https://github.com/sippulse/tfps/pull/3), [store writes discarded their own failures](https://github.com/sippulse/tfps/pull/4), and [`tfps_ctl ban` could block the host it defends](https://github.com/sippulse/tfps/pull/5); [`tfps_ctl --json` on every subcommand](https://github.com/sippulse/tfps/pull/6), a machine-readable contract beside the human columns so tools consume it without screen-scraping; and [a record of who placed each manual ban and why, and of every manual unban](https://github.com/sippulse/tfps/pull/8). |
+| 2026 | **[Eight merged into tfps](https://github.com/sippulse/tfps/pulls?q=is%3Apr+author%3ANormB+is%3Amerged)**, SipPulse's VoIP fraud prevention system, in Rust — five fixes: [observe-only mode silently dropped its own verdicts](https://github.com/sippulse/tfps/pull/1), [a schema upgrade deleted the `block_log` audit table](https://github.com/sippulse/tfps/pull/2), [the APIBAN feed counted addresses the kernel never blocked](https://github.com/sippulse/tfps/pull/3), [store writes discarded their own failures](https://github.com/sippulse/tfps/pull/4), and [`tfps_ctl ban` could block the host it defends](https://github.com/sippulse/tfps/pull/5); [`tfps_ctl --json` on every subcommand](https://github.com/sippulse/tfps/pull/6), a machine-readable contract beside the human columns so tools consume it without screen-scraping; and [a record of who placed each manual ban and why, and of every manual unban](https://github.com/sippulse/tfps/pull/8); and [capture of outgoing frames, so a softswitch on the same host is seen answering](https://github.com/sippulse/tfps/pull/13). |
 | 2026 | **[Per-key TTL in the NATS C client](https://github.com/nats-io/nats.c/pull/1000)** — brought `nats.c` KV to parity with nats.go's per-key TTL and limit markers, plus a [follow-up](https://github.com/nats-io/nats.c/pull/1001) preserving the create-path error through the marker-aware retry. Both shipped in [nats.c v3.14.0](https://github.com/nats-io/nats.c/releases/tag/v3.14.0). |
 | 2026 | **[A reusable rtpengine task for SIPssert](https://github.com/OpenSIPS/SIPssert/pull/56)**, OpenSIPS' SIP testing framework — scenarios start an rtpengine media proxy as a first-class task, healthy once its ng control socket is bound, instead of an inline shell block. |
-| 2026 | **[NATS for OpenSIPS](https://github.com/OpenSIPS/opensips/pull/4442)** — five modules under `modules-contrib/`: `nats` (the NATS connection the others share), `event_nats` (a NATS transport for the Event Interface), `cachedb_nats` (CacheDB on JetStream key-value stores), `cachedb_nats_fts` (a secondary index for JSON documents stored through it) and `nats_consumer` (OpenSIPS as a pull-mode JetStream consumer). Merged 20 November 2026. |
+| 2026 | **[NATS for OpenSIPS](https://github.com/OpenSIPS/opensips/pull/4442)** — five modules under `modules-contrib/`: `nats` (the NATS connection the others share), `event_nats` (a NATS transport for the Event Interface), `cachedb_nats` (CacheDB on JetStream key-value stores), `cachedb_nats_fts` (a secondary index for JSON documents stored through it) and `nats_consumer` (OpenSIPS as a pull-mode JetStream consumer). Merged 20 November 2026, followed by [a fix](https://github.com/OpenSIPS/opensips/pull/4510) for [#4501](https://github.com/OpenSIPS/opensips/issues/4501), where `cachedb_nats` stopped rtpengine loaded after it from forking its notification receiver. |
 
 <details>
 <summary><b>Merged pull request counts by project</b> — every number links to the search that produces it</summary>
 
 | Project | Merged |
 |---|---|
-| [OpenSIPS/opensips](https://github.com/OpenSIPS/opensips/pulls?q=is%3Apr+author%3ANormB+is%3Amerged) | **52** |
-| [sippulse/tfps](https://github.com/sippulse/tfps/pulls?q=is%3Apr+author%3ANormB+is%3Amerged) | **7** |
+| [OpenSIPS/opensips](https://github.com/OpenSIPS/opensips/pulls?q=is%3Apr+author%3ANormB+is%3Amerged) | **53** |
+| [sippulse/tfps](https://github.com/sippulse/tfps/pulls?q=is%3Apr+author%3ANormB+is%3Amerged) | **8** |
 | [freeswitch/mod_mosquitto](https://github.com/freeswitch/mod_mosquitto/pulls?q=is%3Apr+author%3ANormB+is%3Amerged) | **5** |
 | [kamailio/kamailio](https://github.com/kamailio/kamailio/pulls?q=is%3Apr+author%3ANormB+is%3Amerged) | **4** |
 | [signalwire/freeswitch](https://github.com/signalwire/freeswitch/pulls?q=is%3Apr+author%3ANormB+is%3Amerged) | **4** |
@@ -93,6 +93,7 @@ Two decades of features and fixes that landed in other people's projects, oldest
 | [signalwire/SignaLWire-ML-examples](https://github.com/signalwire/SignaLWire-ML-examples/pulls?q=is%3Apr+author%3ANormB+is%3Amerged) | **2** |
 | [OpenSIPS/sipssert-opensips-tests](https://github.com/OpenSIPS/sipssert-opensips-tests/pulls?q=is%3Apr+author%3ANormB+is%3Amerged) | **1** |
 | [OpenSIPS/SIPssert](https://github.com/OpenSIPS/SIPssert/pulls?q=is%3Apr+author%3ANormB+is%3Amerged) | **1** |
+| [vcon-dev/ietf-meeting-vcons](https://github.com/vcon-dev/ietf-meeting-vcons/pulls?q=is%3Apr+author%3ANormB+is%3Amerged) | **1** |
 
 **Plus 6 merged into employer forks** of projects listed above, kept separate because a fork
 is not a distinct upstream project:
@@ -104,8 +105,8 @@ is not a distinct upstream project:
 
 </details>
 
-By year: **9 merged in 2024 · 13 in 2025 · 41 in 2026** — the stretch covered by the
-2026 Summit talk on AI-assisted development. The method is not delegation: I hold the design
+By year: **9 merged in 2024 · 13 in 2025 · 44 in 2026** — the period of the AI-assisted development
+described in the 2026 Summit talk. The method is not delegation: I hold the design
 and the judgment, and use AI for the heavy lifting — correlating days of logs across dozens of
 servers into diagnosable patterns, and building the analysis scripts that follow.
 
@@ -135,15 +136,17 @@ modules — `cachedb_redis`, `dialog`, `tm`, `janus`, `rtpengine`, `b2b_entities
 
 ### Reported
 
-Roughly twenty defects found while running this stack in production and reported upstream,
-with reproductions. Four were crashes:
+Twenty-five defects found while running this stack in production or building on it, and reported upstream,
+with reproductions. Five were crashes:
 
 | Project | Reported | Notable |
 |---|---|---|
-| [OpenSIPS](https://github.com/OpenSIPS/opensips/issues?q=author%3ANormB+is%3Aissue) | 15 | [segfault in `b2b_logic/bridging.c`](https://github.com/OpenSIPS/opensips/issues/3418) · [segfault during startup](https://github.com/OpenSIPS/opensips/issues/3359) · [crash when an rtpengine is down at startup](https://github.com/OpenSIPS/opensips/issues/3335) · [crash on an invalid TCP request](https://github.com/OpenSIPS/opensips/issues/950) |
+| [OpenSIPS](https://github.com/OpenSIPS/opensips/issues?q=author%3ANormB+is%3Aissue) | 16 | [segfault in `b2b_logic/bridging.c`](https://github.com/OpenSIPS/opensips/issues/3418) · [segfault during startup](https://github.com/OpenSIPS/opensips/issues/3359) · [crash when an rtpengine is down at startup](https://github.com/OpenSIPS/opensips/issues/3335) · [crash on an invalid TCP request](https://github.com/OpenSIPS/opensips/issues/950) |
+| [OpenSIPS CLI](https://github.com/OpenSIPS/opensips-cli/issues?q=author%3ANormB+is%3Aissue) | 1 | [installation instructions for Python 3](https://github.com/OpenSIPS/opensips-cli/issues/122) |
 | [HOMER](https://github.com/sipcapture/homer/issues?q=author%3ANormB+is%3Aissue) | 2 | PostgreSQL startup failures under docker-compose |
 | [rtpengine](https://github.com/sipwise/rtpengine/issues?q=author%3ANormB+is%3Aissue) | 1 | [no response to `delete` after `play media`](https://github.com/sipwise/rtpengine/issues/1883) |
 | [Asterisk](https://github.com/asterisk/asterisk/issues?q=author%3ANormB) | 1 | [MySQL 8.3 reserved word breaks the alembic table scripts](https://github.com/asterisk/asterisk/issues/651) |
+| [wolfCLU](https://github.com/wolfSSL/wolfCLU/issues?q=author%3ANormB+is%3Aissue) | 4 | [double free in `wolfssl ca -config`](https://github.com/wolfSSL/wolfCLU/issues/308) · ML-DSA keys in [`ca`](https://github.com/wolfSSL/wolfCLU/issues/307), [`req`](https://github.com/wolfSSL/wolfCLU/issues/309) and [`subjectKeyIdentifier = hash`](https://github.com/wolfSSL/wolfCLU/issues/310) |
 
 ### Currently
 
@@ -151,12 +154,13 @@ with reproductions. Four were crashes:
   now also served over HTTP beside the TUI; vCon output to draft-ietf-vcon-vcon-core-04, with `--vcon-fetch` to read stored vCons back;
   [step-by-step guides](https://sipnab.com) for running it beside OpenSIPS, Kamailio, Asterisk, FreeSWITCH, rtpengine, rtpproxy,
   Homer, Prometheus, fail2ban, a vCon server and TFPS, every step run on Debian 13 and Ubuntu 24.04; and a code-quality program that removes
-  every lint suppression by redesigning the code it hid, and converts the tests to return their errors rather than panic
+  every lint suppression by redesigning the code it hid, and converts the tests to return their errors rather than panic; TLS now offers the post-quantum hybrid key exchange
+  X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile
 - **vcon-server** — the store, the HTTP API, tenants and their keys, retention and the purge sweep, legal holds, the audit
-  logs, the command line, key rotation and `check` are built and tested, with S3 and Parquet storage; 0.4.11 is released, not yet
-  for production; an optional PostgreSQL catalog is in progress
+  logs, the command line, key rotation and `check` are built and tested, with S3 and Parquet storage; TLS offers the post-quantum hybrid key exchange X25519MLKEM768
+  first by default, with an opt-in CNSA 2.0 profile; 0.4.22 is released, not yet for production; an optional PostgreSQL catalog is in preview
 - **opensips-lsp / kamailio-lsp** — bringing real editor tooling to SIP routing scripts, which have never had any; the
-  October and November releases (now 0.28.4 / 0.22.2) make scanning linear in document size, keep answering requests while a config check
+  October-to-December releases (now 0.28.8 / 0.22.6) make scanning linear in document size, keep answering requests while a config check
   runs, add outline, folding and selection by structure, and read `$(...)` variables the way the real parsers do, proven against
   OpenSIPS 4.0.2 and Kamailio 6.1.5; kamailio-lsp resolves includes in the order Kamailio opens them
 - **vCon** — testing sipnab's vCon schema validator against the public vcon-dev datasets, and correcting those datasets to core-04
@@ -164,7 +168,7 @@ with reproductions. Four were crashes:
   included ([#3](https://github.com/vcon-dev/fake-vcons/pull/3)); and [an open issue](https://github.com/ietf-wg-vcon/draft-ietf-vcon-vcon-core/issues/40)
   on the core draft, where `content_hash` cannot be computed for a recording referenced by a streaming-service page
 - **OpenSIPS NATS modules** — five `modules-contrib` modules, merged upstream on 20 November 2026 in
-  [#4442](https://github.com/OpenSIPS/opensips/pull/4442)
+  [#4442](https://github.com/OpenSIPS/opensips/pull/4442), with a follow-up fix in [#4510](https://github.com/OpenSIPS/opensips/pull/4510)
 - **OpenSIPS upstream** — reproducing and fixing memory-safety and concurrency bugs
   (use-after-free, races, leaks) across the dialog, tm, Redis and media modules, and
   writing regression tests so they stay fixed — including in OpenSIPS' own SIPssert test framework
