@@ -160,9 +160,10 @@ with reproductions. Five were crashes:
   logs, the command line, key rotation and `check` are built and tested, with S3 and Parquet storage; TLS offers the post-quantum hybrid key exchange X25519MLKEM768
   first by default, with an opt-in CNSA 2.0 profile; 0.4.22 is released, not yet for production; an optional PostgreSQL catalog is in preview
 - **opensips-lsp / kamailio-lsp** — bringing real editor tooling to SIP routing scripts, which have never had any; the
-  October-to-December releases (now 0.28.8 / 0.22.6) make scanning linear in document size, keep answering requests while a config check
+  October-to-December releases (now 0.28.9 / 0.22.7) make scanning linear in document size, keep answering requests while a config check
   runs, add outline, folding and selection by structure, and read `$(...)` variables the way the real parsers do, proven against
-  OpenSIPS 4.0.2 and Kamailio 6.1.5; kamailio-lsp resolves includes in the order Kamailio opens them
+  OpenSIPS 4.0.2 and Kamailio 6.1.5; kamailio-lsp resolves includes in the order Kamailio opens them; built-in hovers now link each
+  module parameter and function to its upstream documentation page
 - **vCon** — testing sipnab's vCon schema validator against the public vcon-dev datasets, and correcting those datasets to core-04
   ([vcon-datasets-core04](https://github.com/NormB/vcon-datasets-core04)), with the corrections offered back upstream, fake-vcons
   included ([#3](https://github.com/vcon-dev/fake-vcons/pull/3)); and [an open issue](https://github.com/ietf-wg-vcon/draft-ietf-vcon-vcon-core/issues/40)
