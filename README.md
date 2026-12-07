@@ -25,7 +25,7 @@ in my own tools where nothing suitable existed.
 I also run this stack in production, which is where most of the bugs come from: OpenSER
 since 2006, then OpenSIPS and Kamailio, and FreeSWITCH since 2008.
 
-**20 years contributing upstream** (since 2006) · **82 merged pull requests** across
+**20 years contributing upstream** (since 2006) · **84 merged pull requests** across
 11 upstream projects · **25 upstream bug reports**, 5 of them crashes ·
 **82,000+ Open VSX downloads** of my two language servers · **12 conference talks**, 2007–2026
 
@@ -73,7 +73,7 @@ Two decades of features and fixes that landed in other people's projects, oldest
 | 2024 | Reported **[asterisk/asterisk#651](https://github.com/asterisk/asterisk/issues/651)** — MySQL 8.3 turned `qualify` into a reserved word, breaking Asterisk's alembic table scripts; fixed upstream. |
 | 2024–2025 | **Networking enhancements across four OpenSIPS modules** — [dispatcher `ping_sock` partition parameter](https://github.com/OpenSIPS/opensips/pull/3527), [MySQL Unix-socket connections](https://github.com/OpenSIPS/opensips/pull/3565), [Redis MOVED redirection](https://github.com/OpenSIPS/opensips/pull/3639), and [per-socket rtpengine command routing](https://github.com/OpenSIPS/opensips/pull/3617). |
 | 2026 | **Kamailio fixes** — [tm transaction leak on drop](https://github.com/kamailio/kamailio/pull/4644), [dialog race in `link_dlg_profile`](https://github.com/kamailio/kamailio/pull/4591), [swapped comparison in core atomics](https://github.com/kamailio/kamailio/pull/4638), and a [NULL deref in rtpengine DTMF handling](https://github.com/kamailio/kamailio/pull/4637). |
-| 2026 | **[Eight merged into tfps](https://github.com/sippulse/tfps/pulls?q=is%3Apr+author%3ANormB+is%3Amerged)**, SipPulse's VoIP fraud prevention system, in Rust — five fixes: [observe-only mode silently dropped its own verdicts](https://github.com/sippulse/tfps/pull/1), [a schema upgrade deleted the `block_log` audit table](https://github.com/sippulse/tfps/pull/2), [the APIBAN feed counted addresses the kernel never blocked](https://github.com/sippulse/tfps/pull/3), [store writes discarded their own failures](https://github.com/sippulse/tfps/pull/4), and [`tfps_ctl ban` could block the host it defends](https://github.com/sippulse/tfps/pull/5); [`tfps_ctl --json` on every subcommand](https://github.com/sippulse/tfps/pull/6), a machine-readable contract beside the human columns so tools consume it without screen-scraping; and [a record of who placed each manual ban and why, and of every manual unban](https://github.com/sippulse/tfps/pull/8); and [capture of outgoing frames, so a softswitch on the same host is seen answering](https://github.com/sippulse/tfps/pull/13). |
+| 2026 | **[Ten merged into tfps](https://github.com/sippulse/tfps/pulls?q=is%3Apr+author%3ANormB+is%3Amerged)**, SipPulse's VoIP fraud prevention system, in Rust — five fixes: [observe-only mode silently dropped its own verdicts](https://github.com/sippulse/tfps/pull/1), [a schema upgrade deleted the `block_log` audit table](https://github.com/sippulse/tfps/pull/2), [the APIBAN feed counted addresses the kernel never blocked](https://github.com/sippulse/tfps/pull/3), [store writes discarded their own failures](https://github.com/sippulse/tfps/pull/4), and [`tfps_ctl ban` could block the host it defends](https://github.com/sippulse/tfps/pull/5); [`tfps_ctl --json` on every subcommand](https://github.com/sippulse/tfps/pull/6), a machine-readable contract beside the human columns so tools consume it without screen-scraping; [a record of who placed each manual ban and why, and of every manual unban](https://github.com/sippulse/tfps/pull/8); [capture of outgoing frames, so a softswitch on the same host is seen answering](https://github.com/sippulse/tfps/pull/13); [forwarding of SIP to a HEP v3 collector with `--hep-send`, off unless asked for](https://github.com/sippulse/tfps/pull/14); and [a report of what XDP drops: ring-buffer drop events, `drop_log` and `tfps_ctl dropped`](https://github.com/sippulse/tfps/pull/15). |
 | 2026 | **[Per-key TTL in the NATS C client](https://github.com/nats-io/nats.c/pull/1000)** — brought `nats.c` KV to parity with nats.go's per-key TTL and limit markers, plus a [follow-up](https://github.com/nats-io/nats.c/pull/1001) preserving the create-path error through the marker-aware retry. Both shipped in [nats.c v3.14.0](https://github.com/nats-io/nats.c/releases/tag/v3.14.0). |
 | 2026 | **[A reusable rtpengine task for SIPssert](https://github.com/OpenSIPS/SIPssert/pull/56)**, OpenSIPS' SIP testing framework — scenarios start an rtpengine media proxy as a first-class task, healthy once its ng control socket is bound, instead of an inline shell block. |
 | 2026 | **[NATS for OpenSIPS](https://github.com/OpenSIPS/opensips/pull/4442)** — five modules under `modules-contrib/`: `nats` (the NATS connection the others share), `event_nats` (a NATS transport for the Event Interface), `cachedb_nats` (CacheDB on JetStream key-value stores), `cachedb_nats_fts` (a secondary index for JSON documents stored through it) and `nats_consumer` (OpenSIPS as a pull-mode JetStream consumer). Merged 20 November 2026, followed by [a fix](https://github.com/OpenSIPS/opensips/pull/4510) for [#4501](https://github.com/OpenSIPS/opensips/issues/4501), where `cachedb_nats` stopped rtpengine loaded after it from forking its notification receiver. |
@@ -84,7 +84,7 @@ Two decades of features and fixes that landed in other people's projects, oldest
 | Project | Merged |
 |---|---|
 | [OpenSIPS/opensips](https://github.com/OpenSIPS/opensips/pulls?q=is%3Apr+author%3ANormB+is%3Amerged) | **53** |
-| [sippulse/tfps](https://github.com/sippulse/tfps/pulls?q=is%3Apr+author%3ANormB+is%3Amerged) | **8** |
+| [sippulse/tfps](https://github.com/sippulse/tfps/pulls?q=is%3Apr+author%3ANormB+is%3Amerged) | **10** |
 | [freeswitch/mod_mosquitto](https://github.com/freeswitch/mod_mosquitto/pulls?q=is%3Apr+author%3ANormB+is%3Amerged) | **5** |
 | [kamailio/kamailio](https://github.com/kamailio/kamailio/pulls?q=is%3Apr+author%3ANormB+is%3Amerged) | **4** |
 | [signalwire/freeswitch](https://github.com/signalwire/freeswitch/pulls?q=is%3Apr+author%3ANormB+is%3Amerged) | **4** |
@@ -105,7 +105,7 @@ is not a distinct upstream project:
 
 </details>
 
-By year: **9 merged in 2024 · 13 in 2025 · 44 in 2026** — the period of the AI-assisted development
+By year: **9 merged in 2024 · 13 in 2025 · 46 in 2026** — the period of the AI-assisted development
 described in the 2026 Summit talk. The method is not delegation: I hold the design
 and the judgment, and use AI for the heavy lifting — correlating days of logs across dozens of
 servers into diagnosable patterns, and building the analysis scripts that follow.
