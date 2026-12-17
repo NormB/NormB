@@ -144,7 +144,7 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
 ### Currently
 
 - **sipnab** — deepening protocol coverage (SIP, SDP, RTP/RTCP, STUN/TURN, TLS/DTLS) and the MCP server that exposes it to agents,
-  now also served over HTTP beside the TUI; vCon output to draft-ietf-vcon-vcon-core-05 (vCon 0.5.0) by default, core-04 on request, with `--vcon-fetch` to read stored vCons back;
+  now also served over HTTP beside the TUI; vCon output to draft-ietf-vcon-vcon-core-05 (vCon 0.5.0) by default, core-04 on request, `--redact` writing core-05 redacted-string references, and `--vcon-fetch` to read stored vCons back;
   [step-by-step guides](https://sipnab.com) for running it beside OpenSIPS, Kamailio, Asterisk, FreeSWITCH, rtpengine, rtpproxy,
   Homer, Prometheus, fail2ban, a vCon server and TFPS, every step run on Debian 13 and Ubuntu 24.04; and a code-quality program that removes
   every lint suppression by redesigning the code it hid, and converts the tests to return their errors rather than panic; TLS now offers the post-quantum hybrid key exchange
