@@ -148,7 +148,8 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
   [step-by-step guides](https://sipnab.com) for running it beside OpenSIPS, Kamailio, Asterisk, FreeSWITCH, rtpengine, rtpproxy,
   Homer, Prometheus, fail2ban, a vCon server and TFPS, every step run on Debian 13 and Ubuntu 24.04; and a code-quality program that removes
   every lint suppression by redesigning the code it hid, and converts the tests to return their errors rather than panic; TLS now offers the post-quantum hybrid key exchange
-  X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile
+  X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile; 0.5.299 adds a view of a media relay's sessions (caller and callee,
+  what changed since the last ask, a per-engine query budget) and fleet rollups across many sipnab instances
 - **vcon-server** — the store, the HTTP API, tenants and their keys, retention and the purge sweep, legal holds, the audit
   logs, the command line, key rotation and `check` are built and tested, with S3 and Parquet storage; TLS offers the post-quantum hybrid key exchange X25519MLKEM768
   first by default, with an opt-in CNSA 2.0 profile; 0.6.0, following draft-ietf-vcon-vcon-core-05 completely, is released; an optional PostgreSQL catalog is in preview
@@ -161,7 +162,9 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
   ([vcon-datasets-core04](https://github.com/NormB/vcon-datasets-core04)), with the corrections offered back upstream, fake-vcons
   included ([#3](https://github.com/vcon-dev/fake-vcons/pull/3)); encrypted vCons per core-05 offered to vcon-dev's server in
   [vcon-dev/vcon-server#250](https://github.com/vcon-dev/vcon-server/pull/250), open; and [an open issue](https://github.com/ietf-wg-vcon/draft-ietf-vcon-vcon-core/issues/40)
-  on the core draft, where `content_hash` cannot be computed for a recording referenced by a streaming-service page
+  on the core draft, where `content_hash` cannot be computed for a recording referenced by a streaming-service page; two pull requests
+  on the core draft are open: [tighter JOSE verification](https://github.com/ietf-wg-vcon/draft-ietf-vcon-vcon-core/pull/46) and
+  [redaction references anywhere in a string](https://github.com/ietf-wg-vcon/draft-ietf-vcon-vcon-core/pull/47)
 - **OpenSIPS NATS modules** — five `modules-contrib` modules, merged upstream on 20 November 2026 in
   [#4442](https://github.com/OpenSIPS/opensips/pull/4442), with a follow-up fix in [#4510](https://github.com/OpenSIPS/opensips/pull/4510)
   and further fixes and settings merged in December
