@@ -148,8 +148,10 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
   [step-by-step guides](https://sipnab.com) for running it beside OpenSIPS, Kamailio, Asterisk, FreeSWITCH, rtpengine, rtpproxy,
   Homer, Prometheus, fail2ban, a vCon server and TFPS, every step run on Debian 13 and Ubuntu 24.04; and a code-quality program that removes
   every lint suppression by redesigning the code it hid, and converts the tests to return their errors rather than panic; TLS now offers the post-quantum hybrid key exchange
-  X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile; 0.5.299 adds a view of a media relay's sessions (caller and callee,
-  what changed since the last ask, a per-engine query budget) and fleet rollups across many sipnab instances
+  X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile; 0.5.299 added a view of a media relay's sessions (caller and callee,
+  what changed since the last ask, a per-engine query budget) and fleet rollups across many sipnab instances; 0.5.300 lets a fleet center
+  follow a member's call to its other legs on other members, stops MOS collapsing to 1.0 at about 260 ms of one-way delay, has a root
+  `--uprobe-tls` run remove its probes after dropping privileges, and makes the tracefs uprobe backend report each TLS write once
 - **vcon-server** — the store, the HTTP API, tenants and their keys, retention and the purge sweep, legal holds, the audit
   logs, the command line, key rotation and `check` are built and tested, with S3 and Parquet storage; TLS offers the post-quantum hybrid key exchange X25519MLKEM768
   first by default, with an opt-in CNSA 2.0 profile; 0.6.1 is released, following draft-ietf-vcon-vcon-core-05 completely, with `stop`, a key-expiry warning
