@@ -161,7 +161,8 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
   - **Guides:** [step by step](https://sipnab.com), for running it beside OpenSIPS, Kamailio, Asterisk, FreeSWITCH, rtpengine, rtpproxy, Homer, Prometheus, fail2ban, a vCon server and TFPS, every step run on Debian 13 and Ubuntu 24.04
   - **Code quality:** a program that removes every lint suppression by redesigning the code it hid, and converts the tests to return their errors rather than panic
   - **TLS:** the post-quantum hybrid key exchange X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile
-  - **0.5.301:** a safer, easier to run fleet
+  - **0.5.301:** a security fix, and a safer, easier to run fleet
+    - A revocation file that is missing or damaged no longer leaves revoked REST and MCP tokens valid ([GHSA-qr23-rwf2-p458](https://github.com/NormB/sipnab/security/advisories/GHSA-qr23-rwf2-p458))
     - A center no longer removes call records it acknowledged to make room, and one member can no longer fill its disk
     - Tokens are checked before a request body is read, have an audience of their own, and can be bound to a client certificate
     - `sipnab fleet members`, `history` and `calls`; health, metrics and inventory for the center; alerts that can run a command
