@@ -161,6 +161,10 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
   - **Guides:** [step by step](https://sipnab.com), for running it beside OpenSIPS, Kamailio, Asterisk, FreeSWITCH, rtpengine, rtpproxy, Homer, Prometheus, fail2ban, a vCon server and TFPS, every step run on Debian 13 and Ubuntu 24.04
   - **Code quality:** a program that removes every lint suppression by redesigning the code it hid, and converts the tests to return their errors rather than panic
   - **TLS:** the post-quantum hybrid key exchange X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile
+  - **0.5.301:** a safer, easier to run fleet
+    - A center no longer removes call records it acknowledged to make room, and one member can no longer fill its disk
+    - Tokens are checked before a request body is read, have an audience of their own, and can be bound to a client certificate
+    - `sipnab fleet members`, `history` and `calls`; health, metrics and inventory for the center; alerts that can run a command
   - **0.5.300:** a fleet center follows a member's call to its other legs on other members; MOS no longer collapses to 1.0 at about 260 ms of one-way delay; a root `--uprobe-tls` run removes its probes after dropping privileges; the tracefs uprobe backend reports each TLS write once
   - **0.5.299:** a view of a media relay's sessions (caller and callee, what changed since the last ask, a per-engine query budget), and fleet rollups across many sipnab instances
 - **vcon-server**
