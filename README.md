@@ -25,9 +25,11 @@ in my own tools where nothing suitable existed.
 I also run this stack in production, which is where most of the bugs come from: OpenSER
 since 2006, then OpenSIPS and Kamailio, and FreeSWITCH since 2008.
 
-**20 years contributing upstream** (since 2006) · **94 merged pull requests** across
-11 upstream projects · **39 upstream bug reports**, 7 of them crashes ·
-**84,000+ Open VSX downloads** of my two language servers · **12 conference talks**, 2007–2026
+- **20 years contributing upstream** (since 2006)
+- **94 merged pull requests** across 11 upstream projects
+- **39 upstream bug reports**, 7 of them crashes
+- **84,000+ Open VSX downloads** of my two language servers
+- **12 conference talks**, 2007–2026
 
 ---
 
@@ -48,8 +50,13 @@ since 2006, then OpenSIPS and Kamailio, and FreeSWITCH since 2008.
 
 **Merged upstream.** NATS support for OpenSIPS was merged on 20 November 2026 in
 [OpenSIPS/opensips#4442](https://github.com/OpenSIPS/opensips/pull/4442): five community-contributed
-modules under `modules-contrib/` — `nats`, `event_nats`, `cachedb_nats`, `cachedb_nats_fts` and
-`nats_consumer`.
+modules under `modules-contrib/`:
+
+- `nats`
+- `event_nats`
+- `cachedb_nats`
+- `cachedb_nats_fts`
+- `nats_consumer`
 
 ### Upstream
 
@@ -57,19 +64,19 @@ Two decades of features and fixes that landed in other people's projects, oldest
 
 | When | What |
 |---|---|
-| 2006 | **[The OpenSIPS PostgreSQL driver](https://github.com/OpenSIPS/opensips/commit/2d80fcf1cfed82680a016fe723da03a303f73aff)** — rewrote `db_postgres` in the OpenSER days, adding connection pooling and fetch support. Third-ranked contributor to the module in OpenSIPS' own documentation — DevScore 58, 1,501 lines added, active Aug 2006 – Oct 2021 ([module docs](https://docs.opensips.org/manual/3-6/modules/db_postgres/)). |
+| 2006 | **[The OpenSIPS PostgreSQL driver](https://github.com/OpenSIPS/opensips/commit/2d80fcf1cfed82680a016fe723da03a303f73aff)**<ul><li>Rewrote `db_postgres` in the OpenSER days, adding connection pooling and fetch support</li><li>Third-ranked contributor to the module in OpenSIPS' own documentation: DevScore 58, 1,501 lines added, active Aug 2006 – Oct 2021 ([module docs](https://docs.opensips.org/manual/3-6/modules/db_postgres/))</li></ul> |
 | 2008 | **[Keep-alive NOTIFY handling in FreeSWITCH](https://github.com/signalwire/freeswitch/commit/979e12246ee4905742fa90171f12283531deda40)** — `mod_sofia` now answers keep-alive NOTIFY requests with `200 OK`. Committed by Michael Jerris as SVN r7482 ("Thanks Norm"). |
 | 2008–2009 | **[FreeRADIUS patches for CDRTool](https://github.com/AGProjects/cdrtool/tree/master/contrib/freeradius-brandinger)** — FreeRADIUS could not account for failed SIP sessions. Five patches adding acct type Failed (15) and MySQL stored-procedure support, carried in AG Projects' CDRTool as `contrib/freeradius-brandinger/` and referenced from its install guide. |
 | 2020 | **[mod_mosquitto](https://github.com/freeswitch/mod_mosquitto)** — FreeSWITCH event handler bridging FreeSWITCH events to an MQTT broker. Written from scratch; now maintained upstream under the FreeSWITCH org. |
 | 2021 | **[TLS for PostgreSQL in OpenSIPS](https://github.com/OpenSIPS/opensips/pull/2644)** — `db_postgres` `use_tls`, letting any OpenSIPS module reach Postgres over TLS via a `tls_mgm` client domain. |
 | 2024 | Reported **[asterisk/asterisk#651](https://github.com/asterisk/asterisk/issues/651)** — MySQL 8.3 turned `qualify` into a reserved word, breaking Asterisk's alembic table scripts; fixed upstream. |
-| 2024–2025 | **Networking enhancements across four OpenSIPS modules** — [dispatcher `ping_sock` partition parameter](https://github.com/OpenSIPS/opensips/pull/3527), [MySQL Unix-socket connections](https://github.com/OpenSIPS/opensips/pull/3565), [Redis MOVED redirection](https://github.com/OpenSIPS/opensips/pull/3639), and [per-socket rtpengine command routing](https://github.com/OpenSIPS/opensips/pull/3617). |
-| 2026 | **Kamailio fixes** — [tm transaction leak on drop](https://github.com/kamailio/kamailio/pull/4644), [dialog race in `link_dlg_profile`](https://github.com/kamailio/kamailio/pull/4591), [swapped comparison in core atomics](https://github.com/kamailio/kamailio/pull/4638), and a [NULL deref in rtpengine DTMF handling](https://github.com/kamailio/kamailio/pull/4637). |
-| 2026 | **[Ten merged into tfps](https://github.com/sippulse/tfps/pulls?q=is%3Apr+author%3ANormB+is%3Amerged)**, SipPulse's VoIP fraud prevention system, in Rust — five fixes: [observe-only mode silently dropped its own verdicts](https://github.com/sippulse/tfps/pull/1), [a schema upgrade deleted the `block_log` audit table](https://github.com/sippulse/tfps/pull/2), [the APIBAN feed counted addresses the kernel never blocked](https://github.com/sippulse/tfps/pull/3), [store writes discarded their own failures](https://github.com/sippulse/tfps/pull/4), and [`tfps_ctl ban` could block the host it defends](https://github.com/sippulse/tfps/pull/5); [`tfps_ctl --json` on every subcommand](https://github.com/sippulse/tfps/pull/6), a machine-readable contract beside the human columns so tools consume it without screen-scraping; [a record of who placed each manual ban and why, and of every manual unban](https://github.com/sippulse/tfps/pull/8); [capture of outgoing frames, so a softswitch on the same host is seen answering](https://github.com/sippulse/tfps/pull/13); [forwarding of SIP to a HEP v3 collector with `--hep-send`, off unless asked for](https://github.com/sippulse/tfps/pull/14); and [a report of what XDP drops: ring-buffer drop events, `drop_log` and `tfps_ctl dropped`](https://github.com/sippulse/tfps/pull/15). |
-| 2026 | **[Per-key TTL in the NATS C client](https://github.com/nats-io/nats.c/pull/1000)** — brought `nats.c` KV to parity with nats.go's per-key TTL and limit markers, plus a [follow-up](https://github.com/nats-io/nats.c/pull/1001) preserving the create-path error through the marker-aware retry. Both shipped in [nats.c v3.14.0](https://github.com/nats-io/nats.c/releases/tag/v3.14.0). |
+| 2024–2025 | **Networking enhancements across four OpenSIPS modules**<ul><li>[dispatcher `ping_sock` partition parameter](https://github.com/OpenSIPS/opensips/pull/3527)</li><li>[MySQL Unix-socket connections](https://github.com/OpenSIPS/opensips/pull/3565)</li><li>[Redis MOVED redirection](https://github.com/OpenSIPS/opensips/pull/3639)</li><li>[Per-socket rtpengine command routing](https://github.com/OpenSIPS/opensips/pull/3617)</li></ul> |
+| 2026 | **Kamailio fixes**<ul><li>[tm transaction leak on drop](https://github.com/kamailio/kamailio/pull/4644)</li><li>[Dialog race in `link_dlg_profile`](https://github.com/kamailio/kamailio/pull/4591)</li><li>[Swapped comparison in core atomics](https://github.com/kamailio/kamailio/pull/4638)</li><li>[NULL deref in rtpengine DTMF handling](https://github.com/kamailio/kamailio/pull/4637)</li></ul> |
+| 2026 | **[Ten merged into tfps](https://github.com/sippulse/tfps/pulls?q=is%3Apr+author%3ANormB+is%3Amerged)**, SipPulse's VoIP fraud prevention system, in Rust. Five fixes:<ul><li>[observe-only mode silently dropped its own verdicts](https://github.com/sippulse/tfps/pull/1)</li><li>[a schema upgrade deleted the `block_log` audit table](https://github.com/sippulse/tfps/pull/2)</li><li>[the APIBAN feed counted addresses the kernel never blocked](https://github.com/sippulse/tfps/pull/3)</li><li>[store writes discarded their own failures](https://github.com/sippulse/tfps/pull/4)</li><li>[`tfps_ctl ban` could block the host it defends](https://github.com/sippulse/tfps/pull/5)</li></ul>Five additions:<ul><li>[`tfps_ctl --json` on every subcommand](https://github.com/sippulse/tfps/pull/6): a machine-readable contract beside the human columns, so tools consume it without screen-scraping</li><li>[a record of who placed each manual ban and why, and of every manual unban](https://github.com/sippulse/tfps/pull/8)</li><li>[capture of outgoing frames, so a softswitch on the same host is seen answering](https://github.com/sippulse/tfps/pull/13)</li><li>[forwarding of SIP to a HEP v3 collector with `--hep-send`, off unless asked for](https://github.com/sippulse/tfps/pull/14)</li><li>[a report of what XDP drops: ring-buffer drop events, `drop_log` and `tfps_ctl dropped`](https://github.com/sippulse/tfps/pull/15)</li></ul> |
+| 2026 | **[Per-key TTL in the NATS C client](https://github.com/nats-io/nats.c/pull/1000)**<ul><li>Brought `nats.c` KV to parity with nats.go's per-key TTL and limit markers</li><li>A [follow-up](https://github.com/nats-io/nats.c/pull/1001) preserves the create-path error through the marker-aware retry</li><li>Both shipped in [nats.c v3.14.0](https://github.com/nats-io/nats.c/releases/tag/v3.14.0)</li></ul> |
 | 2026 | **[A reusable rtpengine task for SIPssert](https://github.com/OpenSIPS/SIPssert/pull/56)**, OpenSIPS' SIP testing framework — scenarios start an rtpengine media proxy as a first-class task, healthy once its ng control socket is bound, instead of an inline shell block. |
-| 2026 | **[NATS for OpenSIPS](https://github.com/OpenSIPS/opensips/pull/4442)** — five modules under `modules-contrib/`: `nats` (the NATS connection the others share), `event_nats` (a NATS transport for the Event Interface), `cachedb_nats` (CacheDB on JetStream key-value stores), `cachedb_nats_fts` (a secondary index for JSON documents stored through it) and `nats_consumer` (OpenSIPS as a pull-mode JetStream consumer). Merged 20 November 2026, followed by [a fix](https://github.com/OpenSIPS/opensips/pull/4510) for [#4501](https://github.com/OpenSIPS/opensips/issues/4501), where `cachedb_nats` stopped rtpengine loaded after it from forking its notification receiver. In December: [settable ping interval and pings out](https://github.com/OpenSIPS/opensips/pull/4553) in `nats`, [`core_subjects`](https://github.com/OpenSIPS/opensips/pull/4552) in `event_nats`, and `cachedb_nats` [using the bucket a `cachedb_url` names](https://github.com/OpenSIPS/opensips/pull/4551), [read from the URL as written](https://github.com/OpenSIPS/opensips/pull/4562). |
-| 2026 | **B2B media fixes in OpenSIPS** — `rtp_relay` [no longer deletes a missing session when a B2B context ends](https://github.com/OpenSIPS/opensips/pull/4554) or [uses the dialog API when `dialog` is not loaded](https://github.com/OpenSIPS/opensips/pull/4555), and `b2b_entities` [resets the current transaction when dropping a handled request](https://github.com/OpenSIPS/opensips/pull/4546). |
+| 2026 | **[NATS for OpenSIPS](https://github.com/OpenSIPS/opensips/pull/4442)**, merged 20 November 2026. Five modules under `modules-contrib/`:<ul><li>`nats`: the NATS connection the others share</li><li>`event_nats`: a NATS transport for the Event Interface</li><li>`cachedb_nats`: CacheDB on JetStream key-value stores</li><li>`cachedb_nats_fts`: a secondary index for JSON documents stored through it</li><li>`nats_consumer`: OpenSIPS as a pull-mode JetStream consumer</li></ul>Since then:<ul><li>[A fix](https://github.com/OpenSIPS/opensips/pull/4510) for [#4501](https://github.com/OpenSIPS/opensips/issues/4501), where `cachedb_nats` stopped rtpengine loaded after it from forking its notification receiver</li><li>December, `nats`: [settable ping interval and pings out](https://github.com/OpenSIPS/opensips/pull/4553)</li><li>December, `event_nats`: [`core_subjects`](https://github.com/OpenSIPS/opensips/pull/4552)</li><li>December, `cachedb_nats`: [using the bucket a `cachedb_url` names](https://github.com/OpenSIPS/opensips/pull/4551), [read from the URL as written](https://github.com/OpenSIPS/opensips/pull/4562)</li></ul> |
+| 2026 | **B2B media fixes in OpenSIPS**<ul><li>`rtp_relay` [no longer deletes a missing session when a B2B context ends](https://github.com/OpenSIPS/opensips/pull/4554)</li><li>`rtp_relay` no longer [uses the dialog API when `dialog` is not loaded](https://github.com/OpenSIPS/opensips/pull/4555)</li><li>`b2b_entities` [resets the current transaction when dropping a handled request](https://github.com/OpenSIPS/opensips/pull/4546)</li></ul> |
 
 <details>
 <summary><b>Merged pull request counts by project</b> — every number links to the search that produces it</summary>
@@ -108,9 +115,11 @@ modules — `cachedb_redis`, `dialog`, `tm`, `janus`, `rtpengine`, `rtp_relay`, 
 `pua_dialoginfo`, `stir_shaken`, `sockets_mgm`, `dispatcher`, `event_rabbitmq`,
 `cfgutils`, `tls_openssl` — and is mostly memory-safety and concurrency work. A sample:
 
-- **Redis Cluster support for OpenSIPS** — hash-tag support ([#3815](https://github.com/OpenSIPS/opensips/pull/3815)), safer redirect
-  parsing ([#3854](https://github.com/OpenSIPS/opensips/pull/3854)), dynamic topology management ([#3855](https://github.com/OpenSIPS/opensips/pull/3855)) and Unix-socket
-  transport with lazy connect ([#3856](https://github.com/OpenSIPS/opensips/pull/3856))
+- **Redis Cluster support for OpenSIPS**
+  - hash-tag support ([#3815](https://github.com/OpenSIPS/opensips/pull/3815))
+  - safer redirect parsing ([#3854](https://github.com/OpenSIPS/opensips/pull/3854))
+  - dynamic topology management ([#3855](https://github.com/OpenSIPS/opensips/pull/3855))
+  - Unix-socket transport with lazy connect ([#3856](https://github.com/OpenSIPS/opensips/pull/3856))
 - **[WebSocket fragment reassembly in the Janus module](https://github.com/OpenSIPS/opensips/pull/3840)** — RFC 6455 §5.4; fragmented
   frames were previously rejected outright
 - **[Use-after-free and race in dialog cluster replication](https://github.com/OpenSIPS/opensips/pull/3860)**, and a
@@ -118,9 +127,11 @@ modules — `cachedb_redis`, `dialog`, `tm`, `janus`, `rtpengine`, `rtp_relay`, 
 - **[STIR/SHAKEN: strip RFC 4904 user parameters](https://github.com/OpenSIPS/opensips/pull/3906)** from telephone numbers
 - **[A use-after-free / double free in `tls_openssl`](https://github.com/OpenSIPS/opensips/pull/4450)** that crashed
   OpenSIPS when `event_rabbitmq` reconnected to an `amqps://` broker
-- **FreeSWITCH core** — [`switch_rtp` max-missed-packets handling](https://github.com/signalwire/freeswitch/pull/1167),
-  [XML generation](https://github.com/signalwire/freeswitch/pull/953), [a mod_v8 compile warning](https://github.com/signalwire/freeswitch/pull/970) and
-  [switch_core parameter docs](https://github.com/signalwire/freeswitch/pull/795)
+- **FreeSWITCH core**
+  - [`switch_rtp` max-missed-packets handling](https://github.com/signalwire/freeswitch/pull/1167)
+  - [XML generation](https://github.com/signalwire/freeswitch/pull/953)
+  - [a mod_v8 compile warning](https://github.com/signalwire/freeswitch/pull/970)
+  - [switch_core parameter docs](https://github.com/signalwire/freeswitch/pull/795)
 - **[Password handling in valkey-admin](https://github.com/valkey-io/valkey-admin/pull/242)** —
   decrypt passthrough and double-encryption fixes
 - **[SIP→WebRTC transcoding regression tests](https://github.com/OpenSIPS/sipssert-opensips-tests/pull/33)** —
@@ -134,47 +145,46 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
 
 | Project | Reported | Notable |
 |---|---|---|
-| [OpenSIPS](https://github.com/OpenSIPS/opensips/issues?q=author%3ANormB+is%3Aissue) | 31 | [crash of the attendant on SIGTERM with an answered B2B call](https://github.com/OpenSIPS/opensips/issues/4598) · [memory corruption at startup from a long `mi_fifo` `reply_dir`](https://github.com/OpenSIPS/opensips/issues/4591) · [deadlock under load between `b2b_entities` and `b2b_logic`](https://github.com/OpenSIPS/opensips/issues/4600) · [segfault in `b2b_logic/bridging.c`](https://github.com/OpenSIPS/opensips/issues/3418) · [segfault during startup](https://github.com/OpenSIPS/opensips/issues/3359) · [crash when an rtpengine is down at startup](https://github.com/OpenSIPS/opensips/issues/3335) · [crash on an invalid TCP request](https://github.com/OpenSIPS/opensips/issues/950) |
+| [OpenSIPS](https://github.com/OpenSIPS/opensips/issues?q=author%3ANormB+is%3Aissue) | 31 | <ul><li>[crash of the attendant on SIGTERM with an answered B2B call](https://github.com/OpenSIPS/opensips/issues/4598)</li><li>[memory corruption at startup from a long `mi_fifo` `reply_dir`](https://github.com/OpenSIPS/opensips/issues/4591)</li><li>[deadlock under load between `b2b_entities` and `b2b_logic`](https://github.com/OpenSIPS/opensips/issues/4600)</li><li>[segfault in `b2b_logic/bridging.c`](https://github.com/OpenSIPS/opensips/issues/3418)</li><li>[segfault during startup](https://github.com/OpenSIPS/opensips/issues/3359)</li><li>[crash when an rtpengine is down at startup](https://github.com/OpenSIPS/opensips/issues/3335)</li><li>[crash on an invalid TCP request](https://github.com/OpenSIPS/opensips/issues/950)</li></ul> |
 | [OpenSIPS CLI](https://github.com/OpenSIPS/opensips-cli/issues?q=author%3ANormB+is%3Aissue) | 1 | [installation instructions for Python 3](https://github.com/OpenSIPS/opensips-cli/issues/122) |
 | [HOMER](https://github.com/sipcapture/homer/issues?q=author%3ANormB+is%3Aissue) | 2 | PostgreSQL startup failures under docker-compose |
 | [rtpengine](https://github.com/sipwise/rtpengine/issues?q=author%3ANormB+is%3Aissue) | 1 | [no response to `delete` after `play media`](https://github.com/sipwise/rtpengine/issues/1883) |
 | [Asterisk](https://github.com/asterisk/asterisk/issues?q=author%3ANormB) | 1 | [MySQL 8.3 reserved word breaks the alembic table scripts](https://github.com/asterisk/asterisk/issues/651) |
-| [wolfCLU](https://github.com/wolfSSL/wolfCLU/issues?q=author%3ANormB+is%3Aissue) | 4 | [double free in `wolfssl ca -config`](https://github.com/wolfSSL/wolfCLU/issues/308) · ML-DSA keys in [`ca`](https://github.com/wolfSSL/wolfCLU/issues/307), [`req`](https://github.com/wolfSSL/wolfCLU/issues/309) and [`subjectKeyIdentifier = hash`](https://github.com/wolfSSL/wolfCLU/issues/310) |
+| [wolfCLU](https://github.com/wolfSSL/wolfCLU/issues?q=author%3ANormB+is%3Aissue) | 4 | <ul><li>[double free in `wolfssl ca -config`](https://github.com/wolfSSL/wolfCLU/issues/308)</li><li>ML-DSA keys in [`ca`](https://github.com/wolfSSL/wolfCLU/issues/307), [`req`](https://github.com/wolfSSL/wolfCLU/issues/309) and [`subjectKeyIdentifier = hash`](https://github.com/wolfSSL/wolfCLU/issues/310)</li></ul> |
 
 ### Currently
 
-- **sipnab** — deepening protocol coverage (SIP, SDP, RTP/RTCP, STUN/TURN, TLS/DTLS) and the MCP server that exposes it to agents,
-  now also served over HTTP beside the TUI; vCon output to draft-ietf-vcon-vcon-core-05 (vCon 0.5.0) by default, core-04 on request, `--redact` writing core-05 redacted-string references, and `--vcon-fetch` to read stored vCons back;
-  [step-by-step guides](https://sipnab.com) for running it beside OpenSIPS, Kamailio, Asterisk, FreeSWITCH, rtpengine, rtpproxy,
-  Homer, Prometheus, fail2ban, a vCon server and TFPS, every step run on Debian 13 and Ubuntu 24.04; and a code-quality program that removes
-  every lint suppression by redesigning the code it hid, and converts the tests to return their errors rather than panic; TLS now offers the post-quantum hybrid key exchange
-  X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile; 0.5.299 added a view of a media relay's sessions (caller and callee,
-  what changed since the last ask, a per-engine query budget) and fleet rollups across many sipnab instances; 0.5.300 lets a fleet center
-  follow a member's call to its other legs on other members, stops MOS collapsing to 1.0 at about 260 ms of one-way delay, has a root
-  `--uprobe-tls` run remove its probes after dropping privileges, and makes the tracefs uprobe backend report each TLS write once
-- **vcon-server** — the store, the HTTP API, tenants and their keys, retention and the purge sweep, legal holds, the audit
-  logs, the command line, key rotation and `check` are built and tested, with S3 and Parquet storage; TLS offers the post-quantum hybrid key exchange X25519MLKEM768
-  first by default, with an opt-in CNSA 2.0 profile; 0.6.2 is released, following draft-ietf-vcon-vcon-core-05 completely; it can keep the root key in the transit engine
-  of OpenBao or HashiCorp Vault, checks an audit log end to end with `audit verify`, reports several servers at once with `fleet inventory`, and warns 31 days
-  before a key expires; an optional PostgreSQL catalog, on PostgreSQL 18 only, is in preview, and `catalog move` moves a data directory's catalogs into it and back
-- **opensips-lsp / kamailio-lsp** — bringing real editor tooling to SIP routing scripts, which have never had any; the
-  October-to-December releases (now 0.28.11 / 0.22.9) make scanning linear in document size, keep answering requests while a config check
-  runs, add outline, folding and selection by structure, and read `$(...)` variables the way the real parsers do, proven against
-  OpenSIPS 4.0.2 and Kamailio 6.1.5; kamailio-lsp resolves includes in the order Kamailio opens them; built-in hovers now link each
-  module parameter and function to its upstream documentation page
-- **vCon** — testing sipnab's vCon schema validator against the public vcon-dev datasets, and correcting those datasets to core-04
-  ([vcon-datasets-core04](https://github.com/NormB/vcon-datasets-core04)), with the corrections offered back upstream, fake-vcons
-  included ([#3](https://github.com/vcon-dev/fake-vcons/pull/3)); encrypted vCons per core-05 offered to vcon-dev's server in
-  [vcon-dev/vcon-server#250](https://github.com/vcon-dev/vcon-server/pull/250), open; and [an open issue](https://github.com/ietf-wg-vcon/draft-ietf-vcon-vcon-core/issues/40)
-  on the core draft, where `content_hash` cannot be computed for a recording referenced by a streaming-service page; two pull requests
-  on the core draft are open: [tighter JOSE verification](https://github.com/ietf-wg-vcon/draft-ietf-vcon-vcon-core/pull/46) and
-  [redaction references anywhere in a string](https://github.com/ietf-wg-vcon/draft-ietf-vcon-vcon-core/pull/47)
-- **OpenSIPS NATS modules** — five `modules-contrib` modules, merged upstream on 20 November 2026 in
-  [#4442](https://github.com/OpenSIPS/opensips/pull/4442), with a follow-up fix in [#4510](https://github.com/OpenSIPS/opensips/pull/4510)
-  and further fixes and settings merged in December
-- **OpenSIPS upstream** — reproducing and fixing memory-safety and concurrency bugs
-  (use-after-free, races, leaks) across the dialog, tm, Redis and media modules, and
-  writing regression tests so they stay fixed — including in OpenSIPS' own SIPssert test framework
+- **sipnab**
+  - **Protocols:** deepening coverage of SIP, SDP, RTP/RTCP, STUN/TURN and TLS/DTLS
+  - **Agents:** the MCP server that exposes it to agents, now also served over HTTP beside the TUI
+  - **vCon:** output to draft-ietf-vcon-vcon-core-05 (vCon 0.5.0) by default, core-04 on request; `--redact` writes core-05 redacted-string references, and `--vcon-fetch` reads stored vCons back
+  - **Guides:** [step by step](https://sipnab.com), for running it beside OpenSIPS, Kamailio, Asterisk, FreeSWITCH, rtpengine, rtpproxy, Homer, Prometheus, fail2ban, a vCon server and TFPS, every step run on Debian 13 and Ubuntu 24.04
+  - **Code quality:** a program that removes every lint suppression by redesigning the code it hid, and converts the tests to return their errors rather than panic
+  - **TLS:** the post-quantum hybrid key exchange X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile
+  - **0.5.300:** a fleet center follows a member's call to its other legs on other members; MOS no longer collapses to 1.0 at about 260 ms of one-way delay; a root `--uprobe-tls` run removes its probes after dropping privileges; the tracefs uprobe backend reports each TLS write once
+  - **0.5.299:** a view of a media relay's sessions (caller and callee, what changed since the last ask, a per-engine query budget), and fleet rollups across many sipnab instances
+- **vcon-server**
+  - **Built and tested:** the store, the HTTP API, tenants and their keys, retention and the purge sweep, legal holds, the audit logs, the command line, key rotation and `check`, with S3 and Parquet storage
+  - **TLS:** the post-quantum hybrid key exchange X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile
+  - **0.6.2, released:** follows draft-ietf-vcon-vcon-core-05 completely; can keep the root key in the transit engine of OpenBao or HashiCorp Vault; checks an audit log end to end with `audit verify`; reports several servers at once with `fleet inventory`; warns 31 days before a key expires
+  - **In preview:** an optional PostgreSQL catalog, on PostgreSQL 18 only; `catalog move` moves a data directory's catalogs into it and back
+- **opensips-lsp / kamailio-lsp** — bringing real editor tooling to SIP routing scripts, which have never had any
+  - **October-to-December releases** (now 0.28.11 / 0.22.9): scanning linear in document size; requests answered while a config check runs; outline, folding and selection by structure; `$(...)` variables read the way the real parsers do
+  - Proven against OpenSIPS 4.0.2 and Kamailio 6.1.5
+  - kamailio-lsp resolves includes in the order Kamailio opens them
+  - Built-in hovers now link each module parameter and function to its upstream documentation page
+- **vCon**
+  - Testing sipnab's vCon schema validator against the public vcon-dev datasets, and correcting those datasets to core-04 ([vcon-datasets-core04](https://github.com/NormB/vcon-datasets-core04))
+  - The corrections offered back upstream, fake-vcons included ([#3](https://github.com/vcon-dev/fake-vcons/pull/3))
+  - Encrypted vCons per core-05 offered to vcon-dev's server in [vcon-dev/vcon-server#250](https://github.com/vcon-dev/vcon-server/pull/250), open
+  - [An open issue](https://github.com/ietf-wg-vcon/draft-ietf-vcon-vcon-core/issues/40) on the core draft, where `content_hash` cannot be computed for a recording referenced by a streaming-service page
+  - Two open pull requests on the core draft: [tighter JOSE verification](https://github.com/ietf-wg-vcon/draft-ietf-vcon-vcon-core/pull/46) and [redaction references anywhere in a string](https://github.com/ietf-wg-vcon/draft-ietf-vcon-vcon-core/pull/47)
+- **OpenSIPS NATS modules**
+  - Five `modules-contrib` modules, merged upstream on 20 November 2026 in [#4442](https://github.com/OpenSIPS/opensips/pull/4442)
+  - A follow-up fix in [#4510](https://github.com/OpenSIPS/opensips/pull/4510), and further fixes and settings merged in December
+- **OpenSIPS upstream**
+  - Reproducing and fixing memory-safety and concurrency bugs (use-after-free, races, leaks) across the dialog, tm, Redis and media modules
+  - Writing regression tests so they stay fixed, including in OpenSIPS' own SIPssert test framework
 - **devstack-core** — a complete local development environment that runs entirely on an Apple Silicon Mac
 
 ### Talks
