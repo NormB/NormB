@@ -193,7 +193,7 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
   - **In preview:** an optional PostgreSQL catalog, on PostgreSQL 18 only; `catalog move` moves a data directory's catalogs into it and back
 - **scitt-server**
   - **Started on 22 December 2026,** with a written [specification](https://scitt-server.com/specification/) of numbered, testable rules
-  - **On crates.io:** the library, the client and the server, post-quantum by default
+  - **0.1.0 on crates.io:** the library, the client and the server, post-quantum by default
   - **Tested against other projects:** scitt-cose, the transparency-dev Merkle proofs, the examples of RFC 9964, and receipts of Microsoft's scitt-ccf-ledger
   - **Next:** independent witnesses, then sipnab and vcon-server as its first users
 - **opensips-lsp / kamailio-lsp** — bringing real editor tooling to SIP routing scripts, which have never had any
