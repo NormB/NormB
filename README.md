@@ -162,6 +162,11 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
   - **Guides:** [step by step](https://sipnab.com), for running it beside OpenSIPS, Kamailio, Asterisk, FreeSWITCH, rtpengine, rtpproxy, Homer, Prometheus, fail2ban, a vCon server and TFPS, every step run on Debian 13 and Ubuntu 24.04
   - **Code quality:** a program that removes every lint suppression by redesigning the code it hid, and converts the tests to return their errors rather than panic
   - **TLS:** the post-quantum hybrid key exchange X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile
+  - **0.5.302:** a capture file you can rely on
+    - Stopping right after a burst keeps every packet; before, the last ones were lost and the run still said "no drops"
+    - "no drops" is said only when every packet up to the file is accounted for
+    - The file is written within a tenth of a second on a quiet link, or packet by packet with `-U`
+    - `SIGUSR1` and timed rotation no longer wait for a packet
   - **0.5.301:** a security fix, and a safer, easier to run fleet
     - A revocation file that is missing or damaged no longer leaves revoked REST and MCP tokens valid ([GHSA-qr23-rwf2-p458](https://github.com/NormB/sipnab/security/advisories/GHSA-qr23-rwf2-p458))
     - A center no longer removes call records it acknowledged to make room, and one member can no longer fill its disk
