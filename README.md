@@ -163,6 +163,10 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
   - **Guides:** [step by step](https://sipnab.com), for running it beside OpenSIPS, Kamailio, Asterisk, FreeSWITCH, rtpengine, rtpproxy, Homer, Prometheus, fail2ban, a vCon server and TFPS, every step run on Debian 13 and Ubuntu 24.04
   - **Code quality:** a program that removes every lint suppression by redesigning the code it hid, and converts the tests to return their errors rather than panic
   - **TLS:** the post-quantum hybrid key exchange X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile
+  - **0.5.304:** a second security fix, and 23 faults of an audit repaired
+    - A capture exported together with its TLS keys can no longer be read by other users of the machine ([advisory](https://github.com/NormB/sipnab/security/advisories/GHSA-3rpf-gxhm-qg73))
+    - A run over files says when TLS records or many frames could not be read, and ends with an error if nothing else was found
+    - The documentation was compared with the program, statement by statement
   - **0.5.303:** a security fix, and one vCon for each call
     - A command run as root no longer follows links in the service user's journal directory ([advisory](https://github.com/NormB/sipnab/security/advisories/GHSA-g2j2-4jgg-5j48))
     - Each call gets one vCon, a call that uses an old Call-ID again gets its own, and a stored one is never replaced by a poorer one
