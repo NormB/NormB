@@ -163,6 +163,10 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
   - **Guides:** [step by step](https://sipnab.com), for running it beside OpenSIPS, Kamailio, Asterisk, FreeSWITCH, rtpengine, rtpproxy, Homer, Prometheus, fail2ban, a vCon server and TFPS, every step run on Debian 13 and Ubuntu 24.04
   - **Code quality:** a program that removes every lint suppression by redesigning the code it hid, and converts the tests to return their errors rather than panic
   - **TLS:** the post-quantum hybrid key exchange X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile
+  - **0.5.303:** a security fix, and one vCon for each call
+    - A command run as root no longer follows links in the service user's journal directory ([advisory](https://github.com/NormB/sipnab/security/advisories/GHSA-g2j2-4jgg-5j48))
+    - Each call gets one vCon, a call that uses an old Call-ID again gets its own, and a stored one is never replaced by a poorer one
+    - A fleet center reads its members' calls that it does not hold itself
   - **0.5.302:** a capture file you can rely on
     - Stopping right after a burst keeps every packet; before, the last ones were lost and the run still said "no drops"
     - "no drops" is said only when every packet up to the file is accounted for
