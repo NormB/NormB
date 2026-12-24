@@ -178,7 +178,11 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
 - **vcon-server**
   - **Built and tested:** the store, the HTTP API, tenants and their keys, retention and the purge sweep, legal holds, the audit logs, the command line, key rotation and `check`, with S3 and Parquet storage
   - **TLS:** the post-quantum hybrid key exchange X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile
-  - **0.6.5, released:** backups you can restore
+  - **0.6.6, released:** a client, and only approved cryptography if you want it
+    - [`vcon-client`](https://crates.io/crates/vcon-client) stores, reads, lists, checks and compares vCons from another machine
+    - The TLS profile `approved` offers only algorithms that a NIST standard approves; the server can also be built on the system's OpenSSL
+    - `cert create` makes a certificate for a first try or a private network
+  - **0.6.5:** backups you can restore
     - With the root key in OpenBao or Vault, `backup` left out a file it needed (0.6.2 to 0.6.4); it is copied now, and `backup` opens the copy before it reports success
     - A tenant at its quota can erase a party's data
     - Stored files are spread over 256 directories, for very large tenants
