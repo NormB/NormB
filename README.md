@@ -182,7 +182,12 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
 - **vcon-server**
   - **Built and tested:** the store, the HTTP API, tenants and their keys, retention and the purge sweep, legal holds, the audit logs, the command line, key rotation and `check`, with S3 and Parquet storage
   - **TLS:** the post-quantum hybrid key exchange X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile
-  - **0.6.6, released:** a client, and only approved cryptography if you want it
+  - **0.7.0, released:** sealed backups and post-quantum signatures
+    - A backup can be sealed to custodians whose keys the server never has, and checked without a private key
+    - Signed vCons and the audit log's checkpoints can use ML-DSA (FIPS 204); one setting refuses the older algorithms
+    - `libvcon`, a C library that builds and checks vCons, as Debian packages and archives
+    - Tools that write are off for AI agents unless the operator names them
+  - **0.6.6:** a client, and only approved cryptography if you want it
     - [`vcon-client`](https://crates.io/crates/vcon-client) stores, reads, lists, checks and compares vCons from another machine
     - The TLS profile `approved` offers only algorithms that a NIST standard approves; the server can also be built on the system's OpenSSL
     - `cert create` makes a certificate for a first try or a private network
