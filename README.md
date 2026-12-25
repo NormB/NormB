@@ -191,7 +191,11 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
 - **vcon-server**
   - **Built and tested:** the store, the HTTP API, tenants and their keys, retention and the purge sweep, legal holds, the audit logs, the command line, key rotation and `check`, with S3 and Parquet storage
   - **TLS:** the post-quantum hybrid key exchange X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile
-  - **0.7.1, released:** post-quantum TLS that can be made mandatory
+  - **0.7.2, released:** the client ready to run, and less unsafe code
+    - `vcon-client` comes as an archive and a Debian package for x86_64 and aarch64
+    - One setting refuses a vCon without a signature; `vcon-server jwk` prints the public keys to trust
+    - Places of `unsafe` code fall from 92 to 55, each with its reason on the security page
+  - **0.7.1:** post-quantum TLS that can be made mandatory
     - One setting refuses every TLS peer without an ML-KEM key exchange, on the server and in the client
     - A listener serves an ML-DSA-65 certificate beside a classical one, and `cert create` makes both
     - An error in a configuration file names the line, the column and the key
