@@ -163,6 +163,11 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
   - **Guides:** [step by step](https://sipnab.com), for running it beside OpenSIPS, Kamailio, Asterisk, FreeSWITCH, rtpengine, rtpproxy, Homer, Prometheus, fail2ban, a vCon server and TFPS, every step run on Debian 13 and Ubuntu 24.04
   - **Code quality:** a program that removes every lint suppression by redesigning the code it hid, and converts the tests to return their errors rather than panic
   - **TLS:** the post-quantum hybrid key exchange X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile
+  - **0.6.0, released:** HTTPS everywhere, and post-quantum TLS and signatures
+    - The REST API, MCP over HTTP, the metrics and the fleet center need HTTPS, and sipnab sends to `https://` only; `sipnab cert create` makes a certificate for a first try
+    - One option refuses every TLS peer without a post-quantum key exchange; a listener serves an ML-DSA certificate beside a classical one
+    - vCons and SCITT statements are signed and verified with ML-DSA (FIPS 204)
+    - AI agents write files only when the operator allows it
   - **0.5.304:** a second security fix, and 23 faults of an audit repaired
     - A capture exported together with its TLS keys can no longer be read by other users of the machine ([advisory](https://github.com/NormB/sipnab/security/advisories/GHSA-3rpf-gxhm-qg73))
     - A run over files says when TLS records or many frames could not be read, and ends with an error if nothing else was found
