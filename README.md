@@ -163,7 +163,11 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
   - **Guides:** [step by step](https://sipnab.com), for running it beside OpenSIPS, Kamailio, Asterisk, FreeSWITCH, rtpengine, rtpproxy, Homer, Prometheus, fail2ban, a vCon server and TFPS, every step run on Debian 13 and Ubuntu 24.04
   - **Code quality:** a program that removes every lint suppression by redesigning the code it hid, and converts the tests to return their errors rather than panic
   - **TLS:** the post-quantum hybrid key exchange X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile
-  - **0.6.0, released:** HTTPS everywhere, and post-quantum TLS and signatures
+  - **0.6.1, released:** `--redact` keeps only what is known to hold no identity
+    - A security repair: files redacted by 0.5.130 to 0.6.0 can hold names, numbers and keys ([advisory](https://github.com/NormB/sipnab/security/advisories/GHSA-jq64-vf2r-hfcf))
+    - Places of `unsafe` code outside tests fall from 133 to 61
+    - A release runs each check once: about half the CI jobs of before
+  - **0.6.0:** HTTPS everywhere, and post-quantum TLS and signatures
     - The REST API, MCP over HTTP, the metrics and the fleet center need HTTPS, and sipnab sends to `https://` only; `sipnab cert create` makes a certificate for a first try
     - One option refuses every TLS peer without a post-quantum key exchange; a listener serves an ML-DSA certificate beside a classical one
     - vCons and SCITT statements are signed and verified with ML-DSA (FIPS 204)
