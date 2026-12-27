@@ -199,7 +199,11 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
 - **vcon-server**
   - **Built and tested:** the store, the HTTP API, tenants and their keys, retention and the purge sweep, legal holds, the audit logs, the command line, key rotation and `check`, with S3 and Parquet storage
   - **TLS:** the post-quantum hybrid key exchange X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile
-  - **0.7.3, released:** eight security repairs ([advisories](https://github.com/NormB/vcon-server/security/advisories))
+  - **0.7.4, released:** six security repairs ([advisories](https://github.com/NormB/vcon-server/security/advisories))
+    - Uploads and stored vCons share one bound on memory, with room kept for every tenant
+    - The memory that a vCon's JSON takes is worked out before it is parsed
+    - PostgreSQL: a key rotation beside a running server, and the removal of a tenant, lose nothing
+  - **0.7.3:** eight security repairs ([advisories](https://github.com/NormB/vcon-server/security/advisories))
     - Limits on what one vCon, one signature list or one page may cost
     - Lists and searches ask for consent as a read does, where a tenant requires it
   - **0.7.2:** the client ready to run, and less unsafe code
