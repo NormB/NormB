@@ -163,7 +163,11 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
   - **Guides:** [step by step](https://sipnab.com), for running it beside OpenSIPS, Kamailio, Asterisk, FreeSWITCH, rtpengine, rtpproxy, Homer, Prometheus, fail2ban, a vCon server and TFPS, every step run on Debian 13 and Ubuntu 24.04
   - **Code quality:** a program that removes every lint suppression by redesigning the code it hid, and converts the tests to return their errors rather than panic
   - **TLS:** the post-quantum hybrid key exchange X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile
-  - **0.6.1, released:** `--redact` keeps only what is known to hold no identity
+  - **0.6.2, released:** limits for hostile input ([advisories](https://github.com/NormB/sipnab/security/advisories))
+    - One datagram, stream or offer can no longer stop sipnab, fill its memory or keep it busy; a counter says what a limit dropped
+    - A captured header can no longer choose the address that fail2ban bans; replace the installed filter
+    - As fast as 0.6.1 (99.7 % in the nightly comparison), with four `unsafe` blocks fewer: 58 outside tests
+  - **0.6.1:** `--redact` keeps only what is known to hold no identity
     - A security repair: files redacted by 0.5.130 to 0.6.0 can hold names, numbers and keys ([advisory](https://github.com/NormB/sipnab/security/advisories/GHSA-jq64-vf2r-hfcf))
     - Places of `unsafe` code outside tests fall from 133 to 61
     - A release runs each check once: about half the CI jobs of before
