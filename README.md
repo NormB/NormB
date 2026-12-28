@@ -163,29 +163,16 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
   - **Guides:** [step by step](https://sipnab.com), for running it beside OpenSIPS, Kamailio, Asterisk, FreeSWITCH, rtpengine, rtpproxy, Homer, Prometheus, fail2ban, a vCon server and TFPS, every step run on Debian 13 and Ubuntu 24.04
   - **Code quality:** a program that removes every lint suppression by redesigning the code it hid, and converts the tests to return their errors rather than panic
   - **TLS:** the post-quantum hybrid key exchange X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile
-  - **0.6.3, released:** seven security repairs ([advisories](https://github.com/NormB/sipnab/security/advisories))
-    - Limits for exported audio, TLS key logs and calls of MCP clients
-    - A captured call cannot keep an alert command from starting
-    - Releases are built and tested once: the round of a release takes about 40 minutes instead of hours
-  - **0.6.2:** limits for hostile input
-    - One datagram, stream or offer can no longer stop sipnab, fill its memory or keep it busy; a counter says what a limit dropped
-    - A captured header can no longer choose the address that fail2ban bans; replace the installed filter
-    - As fast as 0.6.1 (99.7 % in the nightly comparison), with four `unsafe` blocks fewer: 58 outside tests
-  - **0.6.1:** `--redact` keeps only what is known to hold no identity
-    - A security repair: files redacted by 0.5.130 to 0.6.0 can hold names, numbers and keys ([advisory](https://github.com/NormB/sipnab/security/advisories/GHSA-jq64-vf2r-hfcf))
-    - Places of `unsafe` code outside tests fall from 133 to 61
-    - A release runs each check once: about half the CI jobs of before
+  - **Current release: 0.6.3. [Install it](https://github.com/NormB/sipnab/releases/latest): it contains the current security fixes.**
   - **0.6.0:** HTTPS everywhere, and post-quantum TLS and signatures
     - The REST API, MCP over HTTP, the metrics and the fleet center need HTTPS, and sipnab sends to `https://` only; `sipnab cert create` makes a certificate for a first try
     - One option refuses every TLS peer without a post-quantum key exchange; a listener serves an ML-DSA certificate beside a classical one
     - vCons and SCITT statements are signed and verified with ML-DSA (FIPS 204)
     - AI agents write files only when the operator allows it
-  - **0.5.304:** a second security fix, and 23 faults of an audit repaired
-    - A capture exported together with its TLS keys can no longer be read by other users of the machine ([advisory](https://github.com/NormB/sipnab/security/advisories/GHSA-3rpf-gxhm-qg73))
+  - **0.5.304:** clearer reports, and checked documentation
     - A run over files says when TLS records or many frames could not be read, and ends with an error if nothing else was found
     - The documentation was compared with the program, statement by statement
-  - **0.5.303:** a security fix, and one vCon for each call
-    - A command run as root no longer follows links in the service user's journal directory ([advisory](https://github.com/NormB/sipnab/security/advisories/GHSA-g2j2-4jgg-5j48))
+  - **0.5.303:** one vCon for each call
     - Each call gets one vCon, a call that uses an old Call-ID again gets its own, and a stored one is never replaced by a poorer one
     - A fleet center reads its members' calls that it does not hold itself
   - **0.5.302:** a capture file you can rely on
@@ -193,27 +180,18 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
     - "no drops" is said only when every packet up to the file is accounted for
     - The file is written within a tenth of a second on a quiet link, or packet by packet with `-U`
     - `SIGUSR1` and timed rotation no longer wait for a packet
-  - **0.5.301:** a security fix, and a safer, easier to run fleet
-    - A revocation file that is missing or damaged no longer leaves revoked REST and MCP tokens valid ([GHSA-qr23-rwf2-p458](https://github.com/NormB/sipnab/security/advisories/GHSA-qr23-rwf2-p458))
-    - A center no longer removes call records it acknowledged to make room, and one member can no longer fill its disk
-    - Tokens are checked before a request body is read, have an audience of their own, and can be bound to a client certificate
+  - **0.5.301:** a fleet that is easier to run
+    - Tokens have an audience of their own, and can be bound to a client certificate
     - `sipnab fleet members`, `history` and `calls`; health, metrics and inventory for the center; alerts that can run a command
-  - **0.5.300:** a fleet center follows a member's call to its other legs on other members; MOS no longer collapses to 1.0 at about 260 ms of one-way delay; a root `--uprobe-tls` run removes its probes after dropping privileges; the tracefs uprobe backend reports each TLS write once
+  - **0.5.300:** a fleet center follows a member's call to its other legs on other members; MOS no longer collapses to 1.0 at about 260 ms of one-way delay; the tracefs uprobe backend reports each TLS write once
   - **0.5.299:** a view of a media relay's sessions (caller and callee, what changed since the last ask, a per-engine query budget), and fleet rollups across many sipnab instances
 - **vcon-server**
   - **Built and tested:** the store, the HTTP API, tenants and their keys, retention and the purge sweep, legal holds, the audit logs, the command line, key rotation and `check`, with S3 and Parquet storage
   - **TLS:** the post-quantum hybrid key exchange X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile
-  - **0.7.5, released:** clearer answers, and fair turns for every tenant
-    - A tenant with many requests no longer holds up the vCons of others
+  - **Current release: 0.7.5. [Install it](https://github.com/NormB/vcon-server/releases/latest): it contains the current security fixes.**
+  - **0.7.5:** clearer answers
     - A client that does not reach the server says why: the certificate, the name or the port
     - A refusal says what to change, such as the scope a key lacks
-  - **0.7.4:** six security repairs ([advisories](https://github.com/NormB/vcon-server/security/advisories))
-    - Uploads and stored vCons share one bound on memory, with room kept for every tenant
-    - The memory that a vCon's JSON takes is worked out before it is parsed
-    - PostgreSQL: a key rotation beside a running server, and the removal of a tenant, lose nothing
-  - **0.7.3:** eight security repairs ([advisories](https://github.com/NormB/vcon-server/security/advisories))
-    - Limits on what one vCon, one signature list or one page may cost
-    - Lists and searches ask for consent as a read does, where a tenant requires it
   - **0.7.2:** the client ready to run, and less unsafe code
     - `vcon-client` comes as an archive and a Debian package for x86_64 and aarch64
     - One setting refuses a vCon without a signature; `vcon-server jwk` prints the public keys to trust
@@ -232,14 +210,11 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
     - The TLS profile `approved` offers only algorithms that a NIST standard approves; the server can also be built on the system's OpenSSL
     - `cert create` makes a certificate for a first try or a private network
   - **0.6.5:** backups you can restore
-    - With the root key in OpenBao or Vault, `backup` left out a file it needed (0.6.2 to 0.6.4); it is copied now, and `backup` opens the copy before it reports success
+    - `backup` opens the copy before it reports success, also with the root key in OpenBao or Vault
     - A tenant at its quota can erase a party's data
     - Stored files are spread over 256 directories, for very large tenants
-  - **0.6.4:** a security fix
-    - An OpenSSL configuration on the host can no longer make the server load a library that a local user planted ([GHSA-jxgg-3956-vcp9](https://github.com/NormB/vcon-server/security/advisories/GHSA-jxgg-3956-vcp9))
-    - The bundled OpenSSL is 4.0.4, a supported branch
+  - **0.6.4:** the bundled OpenSSL is 4.0.4, a supported branch
   - **0.6.3:** large tenants stay responsive
-    - A purge sweep no longer stops a large tenant's requests
     - A request waits at most 30 seconds for its tenant's catalog, then is answered 503 with a time to retry
     - A directory that takes no more files is named as such: 507 `directory-full`, with the ways out
     - The log names the job that held a catalog for a second or longer
@@ -247,20 +222,15 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
   - **In preview:** an optional PostgreSQL catalog, on PostgreSQL 18 only; `catalog move` moves a data directory's catalogs into it and back
 - **scitt-server**
   - **Started on 22 December 2026,** with a written [specification](https://scitt-server.com/specification/) of numbered, testable rules
-  - **0.2.2, released:** a security repair ([advisories](https://github.com/NormB/scitt-server/security/advisories)), and programs to download for x86_64 and aarch64
+  - **Current release: 0.3.0. [Install it](https://github.com/NormB/scitt-server/releases/latest): it contains the current security fixes.**
+  - **0.2.2:** programs to download for x86_64 and aarch64
   - **Guides:** [from the first file to a service of your own](https://scitt-server.com/docs/getting-started/), rewritten for readers who are new to the subject
   - **0.2.0:** the library, the client and the server, post-quantum by default; HTTPS only by default, and receipts that wait for a quorum of witnesses
   - **Tested against other projects:** scitt-cose, the transparency-dev Merkle proofs, the examples of RFC 9964, and receipts of Microsoft's scitt-ccf-ledger
   - **Next:** independent witnesses, then sipnab and vcon-server as its first users
 - **consent-server**
   - **Started on 23 December 2026,** the fourth beside sipnab, vcon-server and scitt-server, with a public [design and specification](https://consent-server.com/docs/)
-  - **0.3.3 on crates.io:** ways in which a no could be lost, from a third review ([advisories](https://github.com/NormB/consent-server/security/advisories))
-    - What is said on a line is kept for the line and for the person, whatever name the line gets or loses later
-    - Each repair was taken out alone, and its test failed
-  - **0.3.2:** seven more repairs from a second review
-    - A dispute about a call, and a call with more people than the server can list, stay a no
-    - A deleted call stays deleted after a restore; checked with 2,367 random restores
-  - **0.3.1:** eight security repairs ([advisories](https://github.com/NormB/consent-server/security/advisories))
+  - **Current release: 0.3.3. [Install it](https://github.com/NormB/consent-server/releases/latest): it contains the current security fixes.**
   - **0.3.0:** consent for more than the recording
     - A transcript is never easier to get than the recording it comes from
     - Call data (who called whom, when, how long) has a purpose of its own; what stays after a no rests on a basis the operator has written down
