@@ -203,7 +203,11 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
 - **vcon-server**
   - **Built and tested:** the store, the HTTP API, tenants and their keys, retention and the purge sweep, legal holds, the audit logs, the command line, key rotation and `check`, with S3 and Parquet storage
   - **TLS:** the post-quantum hybrid key exchange X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile
-  - **0.7.4, released:** six security repairs ([advisories](https://github.com/NormB/vcon-server/security/advisories))
+  - **0.7.5, released:** clearer answers, and fair turns for every tenant
+    - A tenant with many requests no longer holds up the vCons of others
+    - A client that does not reach the server says why: the certificate, the name or the port
+    - A refusal says what to change, such as the scope a key lacks
+  - **0.7.4:** six security repairs ([advisories](https://github.com/NormB/vcon-server/security/advisories))
     - Uploads and stored vCons share one bound on memory, with room kept for every tenant
     - The memory that a vCon's JSON takes is worked out before it is parsed
     - PostgreSQL: a key rotation beside a running server, and the removal of a tenant, lose nothing
@@ -243,7 +247,9 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
   - **In preview:** an optional PostgreSQL catalog, on PostgreSQL 18 only; `catalog move` moves a data directory's catalogs into it and back
 - **scitt-server**
   - **Started on 22 December 2026,** with a written [specification](https://scitt-server.com/specification/) of numbered, testable rules
-  - **0.2.0 on crates.io:** the library, the client and the server, post-quantum by default; HTTPS only by default, and receipts that wait for a quorum of witnesses
+  - **0.2.2, released:** a security repair ([advisories](https://github.com/NormB/scitt-server/security/advisories)), and programs to download for x86_64 and aarch64
+  - **Guides:** [from the first file to a service of your own](https://scitt-server.com/docs/getting-started/), rewritten for readers who are new to the subject
+  - **0.2.0:** the library, the client and the server, post-quantum by default; HTTPS only by default, and receipts that wait for a quorum of witnesses
   - **Tested against other projects:** scitt-cose, the transparency-dev Merkle proofs, the examples of RFC 9964, and receipts of Microsoft's scitt-ccf-ledger
   - **Next:** independent witnesses, then sipnab and vcon-server as its first users
 - **consent-server**
