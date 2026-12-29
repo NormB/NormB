@@ -222,7 +222,8 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
   - **In preview:** an optional PostgreSQL catalog, on PostgreSQL 18 only; `catalog move` moves a data directory's catalogs into it and back
 - **scitt-server**
   - **Started on 22 December 2026,** with a written [specification](https://scitt-server.com/specification/) of numbered, testable rules
-  - **Current release: 0.3.0. [Install it](https://github.com/NormB/scitt-server/releases/latest): it contains the current security fixes.**
+  - **Current release: 0.4.0. [Install it](https://github.com/NormB/scitt-server/releases/latest): it contains the current security fixes.**
+  - **0.4.0:** find an entry of a log, or get one with a new receipt
   - **0.2.2:** programs to download for x86_64 and aarch64
   - **Guides:** [from the first file to a service of your own](https://scitt-server.com/docs/getting-started/), rewritten for readers who are new to the subject
   - **0.2.0:** the library, the client and the server, post-quantum by default; HTTPS only by default, and receipts that wait for a quorum of witnesses
