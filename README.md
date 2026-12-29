@@ -26,9 +26,9 @@ I also run this stack in production, which is where most of the bugs come from: 
 since 2006, then OpenSIPS and Kamailio, and FreeSWITCH since 2008.
 
 - **20 years contributing upstream** (since 2006)
-- **94 merged pull requests** across 11 upstream projects
+- **102 merged pull requests** across 11 upstream projects
 - **39 upstream bug reports**, 7 of them crashes
-- **84,000+ Open VSX downloads** of my two language servers
+- **86,000+ Open VSX downloads** of my two language servers
 - **12 conference talks**, 2007–2026
 
 ---
@@ -78,6 +78,7 @@ Two decades of features and fixes that landed in other people's projects, oldest
 | 2026 | **[Per-key TTL in the NATS C client](https://github.com/nats-io/nats.c/pull/1000)**<ul><li>Brought `nats.c` KV to parity with nats.go's per-key TTL and limit markers</li><li>A [follow-up](https://github.com/nats-io/nats.c/pull/1001) preserves the create-path error through the marker-aware retry</li><li>Both shipped in [nats.c v3.14.0](https://github.com/nats-io/nats.c/releases/tag/v3.14.0)</li></ul> |
 | 2026 | **[A reusable rtpengine task for SIPssert](https://github.com/OpenSIPS/SIPssert/pull/56)**, OpenSIPS' SIP testing framework — scenarios start an rtpengine media proxy as a first-class task, healthy once its ng control socket is bound, instead of an inline shell block. |
 | 2026 | **[NATS for OpenSIPS](https://github.com/OpenSIPS/opensips/pull/4442)**, merged 20 November 2026. Five modules under `modules-contrib/`:<ul><li>`nats`: the NATS connection the others share</li><li>`event_nats`: a NATS transport for the Event Interface</li><li>`cachedb_nats`: CacheDB on JetStream key-value stores</li><li>`cachedb_nats_fts`: a secondary index for JSON documents stored through it</li><li>`nats_consumer`: OpenSIPS as a pull-mode JetStream consumer</li></ul>Since then:<ul><li>[A fix](https://github.com/OpenSIPS/opensips/pull/4510) for [#4501](https://github.com/OpenSIPS/opensips/issues/4501), where `cachedb_nats` stopped rtpengine loaded after it from forking its notification receiver</li><li>December, `nats`: [settable ping interval and pings out](https://github.com/OpenSIPS/opensips/pull/4553)</li><li>December, `event_nats`: [`core_subjects`](https://github.com/OpenSIPS/opensips/pull/4552)</li><li>December, `cachedb_nats`: [using the bucket a `cachedb_url` names](https://github.com/OpenSIPS/opensips/pull/4551), [read from the URL as written](https://github.com/OpenSIPS/opensips/pull/4562)</li></ul> |
+| 2026 | **[Strata runs on the NVIDIA Jetson AGX Thor](https://github.com/Niko1221/Strata/releases/tag/v0.2.45)**, shipped in v0.2.45 on 29 December 2026 with credit in the release notes:<ul><li>[the engine starts on `sm_110`](https://github.com/Niko1221/Strata/pull/10933)</li><li>[the launcher recognises the board](https://github.com/Niko1221/Strata/pull/10947)</li></ul> |
 | 2026 | **B2B media fixes in OpenSIPS**<ul><li>`rtp_relay` [no longer deletes a missing session when a B2B context ends](https://github.com/OpenSIPS/opensips/pull/4554)</li><li>`rtp_relay` no longer [uses the dialog API when `dialog` is not loaded](https://github.com/OpenSIPS/opensips/pull/4555)</li><li>`b2b_entities` [resets the current transaction when dropping a handled request](https://github.com/OpenSIPS/opensips/pull/4546)</li></ul> |
 
 <details>
@@ -85,7 +86,7 @@ Two decades of features and fixes that landed in other people's projects, oldest
 
 | Project | Merged |
 |---|---|
-| [OpenSIPS/opensips](https://github.com/OpenSIPS/opensips/pulls?q=is%3Apr+author%3ANormB+is%3Amerged) | **63** |
+| [OpenSIPS/opensips](https://github.com/OpenSIPS/opensips/pulls?q=is%3Apr+author%3ANormB+is%3Amerged) | **71** |
 | [sippulse/tfps](https://github.com/sippulse/tfps/pulls?q=is%3Apr+author%3ANormB+is%3Amerged) | **10** |
 | [freeswitch/mod_mosquitto](https://github.com/freeswitch/mod_mosquitto/pulls?q=is%3Apr+author%3ANormB+is%3Amerged) | **5** |
 | [kamailio/kamailio](https://github.com/kamailio/kamailio/pulls?q=is%3Apr+author%3ANormB+is%3Amerged) | **4** |
@@ -107,7 +108,7 @@ is not a distinct upstream project:
 
 </details>
 
-By year: **9 merged in 2024 · 13 in 2025 · 56 in 2026** — the period of the AI-assisted development
+By year: **9 merged in 2024 · 13 in 2025 · 64 in 2026** — the period of the AI-assisted development
 described in the 2026 Summit talk. The method is not delegation: I hold the design
 and the judgment, and use AI for the heavy lifting — correlating days of logs across dozens of
 servers into diagnosable patterns, and building the analysis scripts that follow.
