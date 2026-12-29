@@ -163,7 +163,8 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
   - **Guides:** [step by step](https://sipnab.com), for running it beside OpenSIPS, Kamailio, Asterisk, FreeSWITCH, rtpengine, rtpproxy, Homer, Prometheus, fail2ban, a vCon server and TFPS, every step run on Debian 13 and Ubuntu 24.04
   - **Code quality:** a program that removes every lint suppression by redesigning the code it hid, and converts the tests to return their errors rather than panic
   - **TLS:** the post-quantum hybrid key exchange X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile
-  - **Current release: 0.6.3. [Install it](https://github.com/NormB/sipnab/releases/latest): it contains the current security fixes.**
+  - **Current release: 0.6.4. [Install it](https://github.com/NormB/sipnab/releases/latest): it contains the current security fixes.**
+  - **0.6.4:** `--save-calls` saves the calls you choose, with their audio
   - **0.6.0:** HTTPS everywhere, and post-quantum TLS and signatures
     - The REST API, MCP over HTTP, the metrics and the fleet center need HTTPS, and sipnab sends to `https://` only; `sipnab cert create` makes a certificate for a first try
     - One option refuses every TLS peer without a post-quantum key exchange; a listener serves an ML-DSA certificate beside a classical one
@@ -188,7 +189,8 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
 - **vcon-server**
   - **Built and tested:** the store, the HTTP API, tenants and their keys, retention and the purge sweep, legal holds, the audit logs, the command line, key rotation and `check`, with S3 and Parquet storage
   - **TLS:** the post-quantum hybrid key exchange X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile
-  - **Current release: 0.7.5. [Install it](https://github.com/NormB/vcon-server/releases/latest): it contains the current security fixes.**
+  - **Current release: 0.7.6. [Install it](https://github.com/NormB/vcon-server/releases/latest): it contains the current security fixes.**
+  - **0.7.6:** a start that fails says why, such as a port in use
   - **0.7.5:** clearer answers
     - A client that does not reach the server says why: the certificate, the name or the port
     - A refusal says what to change, such as the scope a key lacks
