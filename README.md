@@ -191,7 +191,8 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
 - **vcon-server**
   - **Built and tested:** the store, the HTTP API, tenants and their keys, retention and the purge sweep, legal holds, the audit logs, the command line, key rotation and `check`, with S3 and Parquet storage
   - **TLS:** the post-quantum hybrid key exchange X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile
-  - **Current release: 0.7.6. [Install it](https://github.com/NormB/vcon-server/releases/latest): it contains the current security fixes.**
+  - **Current release: 0.7.7. [Install it](https://github.com/NormB/vcon-server/releases/latest): it contains the current security fixes.**
+  - **0.7.7:** a vCon with a recording is checked and shown several times faster
   - **0.7.6:** a start that fails says why, such as a port in use
   - **0.7.5:** clearer answers
     - A client that does not reach the server says why: the certificate, the name or the port
