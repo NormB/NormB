@@ -164,7 +164,8 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
   - **Guides:** [step by step](https://sipnab.com), for running it beside OpenSIPS, Kamailio, Asterisk, FreeSWITCH, rtpengine, rtpproxy, Homer, Prometheus, fail2ban, a vCon server and TFPS, every step run on Debian 13 and Ubuntu 24.04
   - **Code quality:** a program that removes every lint suppression by redesigning the code it hid, and converts the tests to return their errors rather than panic
   - **TLS:** the post-quantum hybrid key exchange X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile
-  - **Current release: 0.6.4. [Install it](https://github.com/NormB/sipnab/releases/latest): it contains the current security fixes.**
+  - **Current release: 0.6.5. [Install it](https://github.com/NormB/sipnab/releases/latest): it contains the current security fixes.**
+  - **0.6.5:** the call report names bad audio and explains the final answer
   - **0.6.4:** `--save-calls` saves the calls you choose, with their audio
   - **0.6.0:** HTTPS everywhere, and post-quantum TLS and signatures
     - The REST API, MCP over HTTP, the metrics and the fleet center need HTTPS, and sipnab sends to `https://` only; `sipnab cert create` makes a certificate for a first try
@@ -234,7 +235,8 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
   - **Next:** independent witnesses, then sipnab and vcon-server as its first users
 - **consent-server**
   - **Started on 23 December 2026,** the fourth beside sipnab, vcon-server and scitt-server, with a public [design and specification](https://consent-server.com/docs/)
-  - **Current release: 0.3.3. [Install it](https://github.com/NormB/consent-server/releases/latest): it contains the current security fixes.**
+  - **Current release: 0.4.0. [Install it](https://github.com/NormB/consent-server/releases/latest): it contains the current security fixes.**
+  - **0.4.0:** a call can go on without somebody who left, and staff see open disputes and holds
   - **0.3.0:** consent for more than the recording
     - A transcript is never easier to get than the recording it comes from
     - Call data (who called whom, when, how long) has a purpose of its own; what stays after a no rests on a basis the operator has written down
