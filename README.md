@@ -164,7 +164,8 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
   - **Guides:** [step by step](https://sipnab.com), for running it beside OpenSIPS, Kamailio, Asterisk, FreeSWITCH, rtpengine, rtpproxy, Homer, Prometheus, fail2ban, a vCon server and TFPS, every step run on Debian 13 and Ubuntu 24.04
   - **Code quality:** a program that removes every lint suppression by redesigning the code it hid, and converts the tests to return their errors rather than panic
   - **TLS:** the post-quantum hybrid key exchange X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile
-  - **Current release: 0.6.5. [Install it](https://github.com/NormB/sipnab/releases/latest): it contains the current security fixes.**
+  - **Current release: 0.6.6. [Install it](https://github.com/NormB/sipnab/releases/latest): it contains the current security fixes.**
+  - **0.6.6:** captures with many TLS connections, and fraud checks on busy trunks, take much less CPU time
   - **0.6.5:** the call report names bad audio and explains the final answer
   - **0.6.4:** `--save-calls` saves the calls you choose, with their audio
   - **0.6.0:** HTTPS everywhere, and post-quantum TLS and signatures
