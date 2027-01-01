@@ -164,7 +164,8 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
   - **Guides:** [step by step](https://sipnab.com), for running it beside OpenSIPS, Kamailio, Asterisk, FreeSWITCH, rtpengine, rtpproxy, Homer, Prometheus, fail2ban, a vCon server and TFPS, every step run on Debian 13 and Ubuntu 24.04
   - **Code quality:** a program that removes every lint suppression by redesigning the code it hid, and converts the tests to return their errors rather than panic
   - **TLS:** the post-quantum hybrid key exchange X25519MLKEM768 first by default, with an opt-in CNSA 2.0 profile
-  - **Current release: 0.6.7. [Install it](https://github.com/NormB/sipnab/releases/latest): it contains the current security fixes.**
+  - **Current release: 0.6.8. [Install it](https://github.com/NormB/sipnab/releases/latest): it contains the current security fixes.**
+  - **0.6.8:** much SIP takes a third less memory, and SIP between audio less than half: 97 MB where it was 211 MB for 535,000 packets
   - **0.6.7:** a run with decryption keys takes far less memory, 29 MB where it was 1,094 MB for a small capture
   - **0.6.6:** captures with many TLS connections, and fraud checks on busy trunks, take much less CPU time
   - **0.6.5:** the call report names bad audio and explains the final answer
