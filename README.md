@@ -240,7 +240,7 @@ with reproductions, plus one OpenSIPS feature request. Seven were crashes:
   - **Next:** independent witnesses, then sipnab and vcon-server as its first users
 - **consent-server**
   - **Started on 23 December 2026,** the fourth beside sipnab, vcon-server and scitt-server, with a public [design and specification](https://consent-server.com/docs/)
-  - **Current release: 0.4.2. [Install it](https://github.com/NormB/consent-server/releases/latest): it contains the current security fixes.**
+  - **Current release: 0.4.3. [Install it](https://github.com/NormB/consent-server/releases/latest): it contains the current security fixes.**
   - **0.4.2:** programs, Debian packages and a container image to download, numbers for Prometheus, and errors that say what is wrong and what is expected
   - **0.4.1:** the last yes says for how much: "a summary only" holds wherever a no would
   - **0.4.0:** a call can go on without somebody who left, and staff see open disputes and holds
